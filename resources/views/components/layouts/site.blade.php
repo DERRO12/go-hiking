@@ -1,0 +1,147 @@
+@props(['title' => null, 'description' => null, 'ogImage' => null, 'overHero' => false, 'bodyClass' => '', 'hideWa' => false, 'inlineErrors' => false])
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @php($siteName = setting('site_name', 'Go Hiking'))
+    <title>{{ isset($title) ? $title.' | '.$siteName : $siteName.' | '.setting('tagline', 'First hike. Right gear. Fair price.') }}</title>
+    <meta name="description" content="{{ $description ?? 'Outdoor gear, gear hire, guided hikes and campsites in Uganda. Beginner-friendly, fairly priced, delivered to Kampala.' }}">
+    <meta property="og:title" content="{{ $title ?? $siteName }}">
+    <meta property="og:description" content="{{ $description ?? setting('tagline', 'First hike. Right gear. Fair price.') }}">
+    @isset($ogImage)<meta property="og:image" content="{{ $ogImage }}">@endisset
+    <meta name="theme-color" content="#0e1f17">
+    <link rel="icon" href="{{ setting('favicon') ? media(setting('favicon')) : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1f17'/%3E%3Cpath d='M5 24l8-13 4 6 3-4 7 11z' fill='%23e07a2f'/%3E%3C/svg%3E" }}">
+    @if (setting('favicon'))<link rel="apple-touch-icon" href="{{ media(setting('favicon')) }}">@endif
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=bricolage-grotesque:500,600,700|instrument-serif:400,400i|manrope:400,500,600,700,800|jetbrains-mono:400,500&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head')
+</head>
+<body class="{{ setting('announcement') ? 'has-announce' : '' }} {{ setting('effects_3d', '0') === '1' ? 'fx-3d' : 'no-3d' }} {{ $bodyClass ?? '' }}">
+    @if (setting('announcement'))
+        <div class="announce">{{ setting('announcement') }}</div>
+    @endif
+
+    <header class="header {{ ($overHero ?? false) ? 'header--over' : '' }}" data-header>
+        <div class="wrap header__in">
+            <a href="{{ route('home') }}" class="brand" aria-label="{{ $siteName }} home">
+                <x-brand context="auto"/>
+            </a>
+            <nav class="nav" aria-label="Main">
+                <a href="{{ route('shop') }}" @class(['is-active' => request()->routeIs('shop', 'product')])>Shop gear</a>
+                <a href="{{ route('rentals') }}" @class(['is-active' => request()->routeIs('rentals')])>Hire</a>
+                <a href="{{ route('trips') }}" @class(['is-active' => request()->routeIs('trips', 'trip')])>Trips</a>
+                <a href="{{ route('calendar') }}" @class(['is-active' => request()->routeIs('calendar')])>Calendar</a>
+                <a href="{{ route('campsites') }}" @class(['is-active' => request()->routeIs('campsites', 'campsite')])>Campsites</a>
+                <a href="{{ route('destinations') }}" @class(['is-active' => request()->routeIs('destinations*')])>Destinations</a>
+                <a href="{{ route('partners') }}" @class(['is-active' => request()->routeIs('partners')])>Clubs</a>
+                <a href="{{ route('blog') }}" @class(['is-active' => request()->routeIs('blog*')])>Journal</a>
+            </nav>
+            <div class="header__actions">
+                <a href="{{ auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('account')) : route('login') }}" class="icon-btn" aria-label="Account"><x-icon name="user"/></a>
+                <a href="{{ route('cart') }}" class="icon-btn" aria-label="Bag">
+                    <x-icon name="bag"/>
+                    @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif
+                </a>
+                <a href="{{ route('trips') }}" class="btn btn--ember btn--sm" data-magnetic>Book a hike</a>
+                <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false"><x-icon name="menu"/></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flash-stack">
+        @if (session('success'))
+            <div class="flash" data-flash role="status"><span>{{ session('success') }}</span><button aria-label="Dismiss">&times;</button></div>
+        @endif
+        @if (session('error'))
+            <div class="flash flash--error" data-flash role="alert"><span>{{ session('error') }}</span><button aria-label="Dismiss">&times;</button></div>
+        @endif
+        @if ($errors->any() && ! ($inlineErrors ?? false))
+            <div class="flash flash--error" data-flash role="alert"><span>{{ $errors->first() }}</span><button aria-label="Dismiss">&times;</button></div>
+        @endif
+    </div>
+
+    <main>
+        {{ $slot }}
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer__top">
+                <div>
+                    <a href="{{ route('home') }}" class="brand">
+                        <x-brand context="dark"/>
+                    </a>
+                    <p style="max-width:34ch">{{ setting('tagline', 'First hike. Right gear. Fair price.') }} {{ content('footer.about') }}</p>
+                    <form class="footer__news" method="POST" action="{{ route('subscribe') }}">
+                        @csrf
+                        <input name="contact" placeholder="{{ content('footer.newsletter_placeholder') }}" aria-label="Email or phone" required>
+                        <button>Join</button>
+                    </form>
+                    <div class="socials">
+                        @foreach (['instagram', 'tiktok', 'facebook', 'x', 'youtube'] as $net)
+                            @if (setting($net))
+                                <a href="{{ setting($net) }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($net) }}"><x-icon :name="$net"/></a>
+                            @endif
+                        @endforeach
+                        @if (setting('whatsapp_number'))
+                            <a href="{{ wa_link() }}" target="_blank" rel="noopener" aria-label="WhatsApp"><x-icon name="whatsapp"/></a>
+                        @endif
+                    </div>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="{{ route('shop') }}">Shop gear</a></li>
+                        <li><a href="{{ route('rentals') }}">Gear hire</a></li>
+                        <li><a href="{{ route('trips') }}">Upcoming trips</a></li>
+                        <li><a href="{{ route('campsites') }}">Campsites</a></li>
+                        <li><a href="{{ route('calendar') }}">Expedition calendar</a></li>
+                        <li><a href="{{ route('vehicles') }}">Vehicle hire</a></li>
+                        <li><a href="{{ route('destinations') }}">Destinations</a></li>
+                        <li><a href="{{ route('gallery') }}">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="{{ route('about') }}">Our story</a></li>
+                        <li><a href="{{ route('partners') }}">Partner clubs</a></li>
+                        <li><a href="{{ route('blog') }}">Journal</a></li>
+                        <li><a href="{{ route('faq') }}">FAQ</a></li>
+                        <li><a href="{{ route('inquire', ['type' => 'group']) }}">Group bookings</a></li>
+                        <li><a href="{{ route('inquire', ['type' => 'corporate']) }}">Corporate trips</a></li>
+                        <li><a href="{{ route('inquire') }}">Inquire</a></li>
+                        <li><a href="{{ route('contact') }}">Contact</a></li>
+                        @auth<li><a href="{{ route('account') }}">My bookings</a></li>@else<li><a href="{{ route('register') }}">Create account</a></li>@endauth
+                        @foreach ($footerPages->where('slug', '!=', 'about') as $p)
+                            <li><a href="{{ route('page', $p->slug) }}">{{ $p->title }}</a></li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div>
+                    <h4>Visit / call</h4>
+                    <ul>
+                        @if (setting('address'))<li>{{ setting('address') }}</li>@endif
+                        @if (setting('opening_hours'))<li>{{ setting('opening_hours') }}</li>@endif
+                        @if (setting('contact_phone'))<li><a href="tel:{{ setting('contact_phone') }}">{{ setting('contact_phone') }}</a></li>@endif
+                        @if (setting('contact_email'))<li><a href="mailto:{{ setting('contact_email') }}">{{ setting('contact_email') }}</a></li>@endif
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__giant" aria-hidden="true">{{ $siteName }}</div>
+            <div class="footer__bottom">
+                <span>&copy; {{ date('Y') }} {{ $siteName }}. Kampala, Uganda.</span>
+                <span class="mono">{{ content('footer.coordinates') }}</span>
+            </div>
+        </div>
+    </footer>
+
+    @if (setting('whatsapp_number') && ! ($hideWa ?? false))
+        <a href="{{ wa_link('Hi '.$siteName.', I have a question') }}" class="wa-float" target="_blank" rel="noopener"><x-icon name="whatsapp"/><span>{{ content('footer.wa_float') }}</span></a>
+    @endif
+    @stack('scripts')
+</body>
+</html>

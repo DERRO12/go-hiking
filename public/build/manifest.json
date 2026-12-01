@@ -1,0 +1,68 @@
+{
+  "_three.module-De8cQ7GA.js": {
+    "file": "assets/three.module-De8cQ7GA.js",
+    "name": "three.module"
+  },
+  "resources/css/admin.css": {
+    "file": "assets/admin-BqSXV4ND.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-nYL03hBU.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-Dtscdvu8.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BYpQsfLj.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/three/hero.js",
+      "resources/js/three/trailmap.js",
+      "resources/js/three/slides.js"
+    ]
+  },
+  "resources/js/three/hero.js": {
+    "file": "assets/hero-VPY0Q_iH.js",
+    "name": "hero",
+    "src": "resources/js/three/hero.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-De8cQ7GA.js"
+    ]
+  },
+  "resources/js/three/slides.js": {
+    "file": "assets/slides-D5Nx-Hzn.js",
+    "name": "slides",
+    "src": "resources/js/three/slides.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-De8cQ7GA.js"
+    ]
+  },
+  "resources/js/three/trailmap.js": {
+    "file": "assets/trailmap-pAXb3WM3.js",
+    "name": "trailmap",
+    "src": "resources/js/three/trailmap.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-De8cQ7GA.js"
+    ]
+  }
+}

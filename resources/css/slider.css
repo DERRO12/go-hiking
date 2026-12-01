@@ -1,0 +1,49 @@
+/* Auto-scrolling hero slides */
+.hero--slider .hs-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s var(--ease), visibility 0s 1.2s; }
+.hero--slider .hs-slide.is-active { opacity: 1; visibility: visible; transition: opacity 1.2s var(--ease), visibility 0s; z-index: 1; }
+.hs-media { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.hs-media img, .hs-media video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 9s linear; }
+.hs-slide.is-active .hs-media img, .hs-slide.is-active .hs-media video { transform: scale(1); }
+.hero--slider .hero__shade { z-index: 2; }
+.hero--slider .hs-slide .hs-copy { position: relative; z-index: 3; }
+.hero--slider .hs-slide.is-active .hs-copy { z-index: 3; }
+.hero--slider .hs-slide:not(.is-active) .hs-copy { pointer-events: none; }
+/* shade must sit above every slide's media but below the active copy */
+.hero--slider .hs-slide .hs-media { z-index: 0; }
+.hero--slider .hs-slide::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10, 23, 17, .72) 0%, rgba(10, 23, 17, .25) 52%, rgba(10, 23, 17, .05) 75%), linear-gradient(0deg, rgba(10, 23, 17, .8) 0%, rgba(10, 23, 17, 0) 40%); }
+.hero--slider > .hero__shade { display: none; }
+.hs-copy--center { align-items: center; text-align: center; }
+.hs-copy--center .hero__lead, .hs-copy--center .hs-title { margin-left: auto; margin-right: auto; }
+.hs-copy--center .hero__cta { justify-content: center; }
+.hero--slider .hs-slide:has(.hs-copy--center)::after { background: radial-gradient(ellipse at center, rgba(10, 23, 17, .55), rgba(10, 23, 17, .2) 70%), linear-gradient(0deg, rgba(10, 23, 17, .8) 0%, rgba(10, 23, 17, 0) 40%); }
+.hs-title { font-family: var(--display); font-size: clamp(44px, 7.6vw, 116px); font-weight: 600; letter-spacing: -0.045em; line-height: 0.92; max-width: 12ch; margin: 22px 0 26px; color: var(--bone); }
+.hs-title .serif { font-size: 1.04em; color: #f2c69a; }
+.hero--slider .hero__meta { z-index: 4; }
+
+.hs-controls { position: absolute; z-index: 5; left: 0; right: 0; bottom: 96px; display: flex; align-items: center; gap: 12px; }
+.hs-bars { display: flex; gap: 8px; flex: 0 1 360px; }
+.hs-bar { position: relative; flex: 1; height: 22px; display: flex; align-items: center; }
+.hs-bar::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(243, 240, 231, .28); border-radius: 2px; }
+.hs-bar i { position: relative; display: block; height: 3px; width: 0; background: var(--bone); border-radius: 2px; }
+.hs-count { color: rgba(243, 240, 231, .75); font-size: 12px; letter-spacing: .1em; margin-left: 6px; }
+.hs-count b { color: var(--bone); font-weight: 500; }
+.hs-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(243, 240, 231, .35); color: var(--bone); display: grid; place-items: center; transition: background .25s, color .25s; }
+.hs-arrow[data-prev] { margin-left: auto; }
+.hs-arrow:hover { background: var(--bone); color: var(--ink); }
+.hs-arrow svg { width: 18px; height: 18px; }
+.hs-pause-ic { display: block; width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.hs-arrow.is-paused .hs-pause-ic { width: 0; height: 0; border: 0; border-left: 11px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+@media (max-width: 760px) {
+    .hs-controls { bottom: 84px; }
+    .hs-arrow[data-prev], .hs-arrow[data-next] { display: none; }
+    .hs-arrow[data-pause] { margin-left: auto; }
+    .hs-bars { flex: 1; }
+    .hero--slider .hs-slide::after { background: linear-gradient(0deg, rgba(10, 23, 17, .88) 0%, rgba(10, 23, 17, .25) 70%); }
+    .hero--slider .hs-copy { justify-content: flex-end; padding-bottom: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-media img, .hs-media video { transition: none; transform: none; } }
+
+/* Three.js slideshow canvas: real photos rendered in WebGL; DOM media stays as fallback */
+.hs-gl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; z-index: 0; display: block; }
+.hs-gl-on .hs-media { opacity: 0; }
+.hs-gl-on .hs-slide { background: none; }
