@@ -19,7 +19,7 @@ export function initSlidesGL(hero) {
     } catch (e) {
         return; // no WebGL: the CSS slider keeps working on its own
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const canvas = renderer.domElement;
     canvas.className = 'hs-gl';
@@ -54,8 +54,9 @@ export function initSlidesGL(hero) {
         } else if (img) {
             loader.load(img.currentSrc || img.src, (t) => {
                 t.colorSpace = THREE.SRGBColorSpace;
-                t.minFilter = THREE.LinearFilter;
-                t.generateMipmaps = false;
+                t.minFilter = THREE.LinearMipmapLinearFilter;
+                t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+                t.generateMipmaps = true;
                 s.t = t;
                 s.aspect = t.image.width / t.image.height;
                 if (i === current) setSlot('A', i);
@@ -70,7 +71,7 @@ export function initSlidesGL(hero) {
         uScreen: { value: 16 / 9 },
         uProgress: { value: 0 },
         uTime: { value: 0 },
-        uZoomA: { value: 1 }, uZoomB: { value: 1 },
+        uZoomA: { value: 1.02 }, uZoomB: { value: 1.02 },
         uPointer: { value: new THREE.Vector2() },
         uScroll: { value: 0 },
         uReady: { value: 0 },
@@ -103,13 +104,13 @@ export function initSlidesGL(hero) {
                 vec3 c0 = texture2D(t, uv).rgb;
                 float sky = smoothstep(0.6, 0.95, lum(c0)) * smoothstep(0.45, 0.9, uv.y);
                 float depth = clamp((1.0 - uv.y) * 0.9 - sky * 0.7, 0.0, 1.0);
-                vec2 off = uPointer * vec2(0.012, 0.008) * (depth - 0.35);
+                vec2 off = uPointer * vec2(0.005, 0.003) * (depth - 0.35);
                 return texture2D(t, uv + off).rgb;
             }
 
             void main(){
                 vec2 uv = vUv;
-                uv.y += uScroll * 0.06; // gentle scroll dolly
+                uv.y += uScroll * 0.015; // gentle scroll dolly (kept inside the zoom margin)
 
                 // mist wipe: noise field decides which pixels have switched to the next photo
                 float n = fbm(uv * 3.0 + vec2(uTime * 0.05, 0.0));
@@ -192,7 +193,7 @@ export function initSlidesGL(hero) {
         if (transitionStart >= 0) {
             const p = Math.min(1, (t - transitionStart) / DURATION);
             uniforms.uProgress.value = p * p * (3 - 2 * p);
-            uniforms.uZoomB.value = reduceMotion ? 1 : 1.12 - 0.04 * p;
+            uniforms.uZoomB.value = reduceMotion ? 1.02 : 1.05 - 0.03 * p;
             if (p >= 1) {
                 current = next;
                 setSlot('A', current);
@@ -203,7 +204,7 @@ export function initSlidesGL(hero) {
             }
         } else if (!reduceMotion) {
             // slow push-in while a slide is on screen
-            uniforms.uZoomA.value = Math.min(1.2, uniforms.uZoomA.value + 0.00018);
+            uniforms.uZoomA.value = Math.min(1.05, uniforms.uZoomA.value + 0.00004);
         }
         renderer.render(scene, camera);
     };

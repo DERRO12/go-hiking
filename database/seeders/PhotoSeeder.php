@@ -52,7 +52,7 @@ class PhotoSeeder extends Seeder
             foreach ($slides as $i => [$eyebrow, $title, $text, $photo, $l1, $h1, $l2, $h2, $align]) {
                 \App\Models\HeroSlide::create([
                     'eyebrow' => $eyebrow, 'title' => $title, 'text' => $text,
-                    'image' => [0 => '/images/brand/hero-tent-sunset.jpg', 1 => '/images/brand/hero-hikers-sipi.jpg'][$i] ?? ($photo === 'hero' ? $big('hero') : $u($photo)),
+                    'image' => ($photo === 'hero' ? $big('hero') : $u($photo)),
                     'video' => null,
                     'cta1_label' => $l1, 'cta1_link' => $h1, 'cta2_label' => $l2, 'cta2_link' => $h2,
                     'align' => $align, 'seconds' => $i === 0 ? 9 : 7, 'sort' => $i, 'is_active' => true,
