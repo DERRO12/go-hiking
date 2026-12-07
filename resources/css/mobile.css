@@ -252,3 +252,4 @@
     /* trip & product: shorter by default */
     .itinerary .day { padding: 16px 0; }
 }
+@media (max-width: 760px) { .brand img { max-height: 36px; } .brand-banner .wrap { padding: 0 10px; } }

@@ -328,6 +328,13 @@
         </section>
     @endif
 
+    {{-- ================= BRAND BANNER (mockup artwork) ================= --}}
+    @if (content('home_banner.show') && content('home_banner.image'))
+        <section class="section--tight brand-banner">
+            <div class="wrap"><a href="{{ url(content('home_banner.link') ?: '/hikes') }}" data-reveal><img src="{{ media(content('home_banner.image')) }}" alt="{{ content('home_banner.alt') }}" loading="lazy"></a></div>
+        </section>
+    @endif
+
     {{-- ================= UGANDA HIKES (mockup split) ================= --}}
     @if (content('home_hikes.show'))
         <section class="section section--bone">
