@@ -22,6 +22,8 @@ git config core.preloadIndex false; git config index.threads 1; git config pack.
 
 if [ "${1:-}" != "--no-pull" ]; then
     echo "==> Pulling latest code"
+    # files the server itself writes (logs, caches, built assets) must never block a pull
+    git checkout -- storage/logs storage/framework bootstrap/cache public/build 2>/dev/null || true
     git pull --ff-only origin main
 fi
 
