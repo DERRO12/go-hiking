@@ -23,15 +23,21 @@ if [ "${1:-}" != "--no-pull" ]; then
 fi
 
 echo "==> Composer packages"
-if [ -f "$HOME/composer.phar" ]; then
-    $PHP "$HOME/composer.phar" install --no-dev --optimize-autoloader --no-interaction
-elif command -v composer >/dev/null 2>&1; then
-    composer install --no-dev --optimize-autoloader --no-interaction
+if [ -f vendor/autoload.php ] && [ "${COMPOSER_INSTALL:-0}" != "1" ]; then
+    echo "    Using the vendor/ folder from git (set COMPOSER_INSTALL=1 to reinstall)"
 else
-    echo "Composer not found. Run once: cd ~ && $PHP -r \"copy('https://getcomposer.org/installer','composer-setup.php');\" && $PHP composer-setup.php --filename=composer.phar && rm composer-setup.php"
-    exit 1
+if [ ! -f "$HOME/composer.phar" ] && ! command -v composer >/dev/null 2>&1; then
+    echo "    Composer not found, installing it to ~/composer.phar"
+    ( cd "$HOME" && $PHP -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && $PHP composer-setup.php --quiet --filename=composer.phar && rm -f composer-setup.php ) || true
 fi
-
+if [ -f "$HOME/composer.phar" ]; then
+    $PHP "$HOME/composer.phar" install --no-dev --optimize-autoloader --no-interaction || echo "    composer install failed, using the vendor/ folder from git"
+elif command -v composer >/dev/null 2>&1; then
+    composer install --no-dev --optimize-autoloader --no-interaction || echo "    composer install failed, using the vendor/ folder from git"
+else
+    echo "    No Composer available, using the vendor/ folder from git"
+fi
+fi
 echo "==> Maintenance mode on"
 $PHP artisan down --retry=10 || true
 
