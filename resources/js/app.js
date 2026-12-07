@@ -48,8 +48,8 @@ if (!reduceMotion) {
         const kids = el.hasAttribute('data-reveal-stagger') ? el.children : [el];
         gsap.from(kids, {
             y: 36,
-            opacity: 0,
-            duration: 1,
+            opacity: 0.35,
+            duration: 0.8,
             ease: 'power3.out',
             stagger: 0.08,
             scrollTrigger: { trigger: el, start: 'top 86%' },

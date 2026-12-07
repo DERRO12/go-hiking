@@ -1,0 +1,43 @@
+/* =====================================================================
+   VIVID PHOTOS: images at full colour; shade only where text sits.
+   Loaded last so it overrides earlier overlay rules on every screen size.
+   ===================================================================== */
+
+body::after { display: none; } /* no grain film over photos */
+
+/* hero slides: light bottom-left scrim instead of a dark wash */
+.hero--slider .hs-slide::after,
+.hero__shade {
+    background:
+        linear-gradient(0deg, rgba(10, 23, 17, .62) 0%, rgba(10, 23, 17, .18) 34%, rgba(10, 23, 17, 0) 55%),
+        linear-gradient(90deg, rgba(10, 23, 17, .42) 0%, rgba(10, 23, 17, .12) 45%, rgba(10, 23, 17, 0) 70%) !important;
+    opacity: 1 !important;
+}
+.hs-media img, .hs-media video, .hero__media { filter: saturate(1.08) contrast(1.04); }
+.hs-title, .hero h1 { text-shadow: 0 2px 22px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .35); }
+.hero__lead { text-shadow: 0 1px 12px rgba(0, 0, 0, .7), 0 1px 2px rgba(0, 0, 0, .5); }
+.hs-copy .eyebrow, .hero .eyebrow { text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+
+/* page headers with photos */
+.page-hero--image::after { background: linear-gradient(0deg, rgba(16, 41, 31, .82) 0%, rgba(16, 41, 31, .25) 45%, rgba(16, 41, 31, .08) 100%) !important; }
+.page-hero--image h1, .page-hero--image p, .page-hero--image .crumbs { text-shadow: 0 2px 16px rgba(0, 0, 0, .55); }
+.trip-hero::before { background: linear-gradient(0deg, rgba(10, 23, 17, .85) 0%, rgba(10, 23, 17, .2) 45%, rgba(10, 23, 17, 0) 70%) !important; }
+.trip-hero h1, .trip-hero p { text-shadow: 0 2px 16px rgba(0, 0, 0, .55); }
+
+/* photo cards: shade only the strip behind the title */
+.t-card::before, .sb-tile::before, .ptile::before, .dest::before {
+    background: linear-gradient(180deg, rgba(10, 23, 17, 0) 50%, rgba(10, 23, 17, .78) 100%) !important;
+}
+.t-card .media img, .sb-tile img, .ptile img, .dest .media img, .p-card .media img, .hike-split__media img { filter: saturate(1.06); }
+.t-card__body h3, .sb-tile b, .ptile b, .dest h3 { text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
+
+/* safari feature card: show the lions, keep a soft centre scrim for the text */
+.sb-feature::before { background: radial-gradient(ellipse at 50% 55%, rgba(16, 41, 31, .62) 0%, rgba(16, 41, 31, .35) 55%, rgba(16, 41, 31, .1) 100%) !important; }
+.sb-feature h3, .sb-feature p { text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+
+/* 3D route maps & auth panels with photos */
+.no-3d .trailmap::after { background: linear-gradient(0deg, rgba(10, 23, 17, .6), rgba(10, 23, 17, 0) 35%) !important; }
+.no-3d .auth__art .trailmap::after { background: linear-gradient(0deg, rgba(10, 23, 17, .8), rgba(10, 23, 17, .25)) !important; }
+
+/* scroll-in reveals: start visible enough that photos never look washed out */
+[data-reveal] { will-change: transform; }

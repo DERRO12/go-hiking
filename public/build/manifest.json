@@ -39,6 +39,15 @@
     "src": "resources/css/theme-tefxia.css",
     "isEntry": true
   },
+  "resources/css/vivid.css": {
+    "file": "assets/vivid-DhOHPTvi.css",
+    "name": "vivid",
+    "names": [
+      "vivid.css"
+    ],
+    "src": "resources/css/vivid.css",
+    "isEntry": true
+  },
   "resources/js/admin.js": {
     "file": "assets/admin-Dtscdvu8.js",
     "name": "admin",
@@ -46,7 +55,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DnKbSfA7.js",
+    "file": "assets/app-D0aojSEr.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
