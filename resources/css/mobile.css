@@ -253,3 +253,56 @@
     .itinerary .day { padding: 16px 0; }
 }
 @media (max-width: 760px) { .brand img { max-height: 36px; } .brand-banner .wrap { padding: 0 10px; } }
+
+/* ---------- mobile readability pass: compact hero buttons, clearer text on photos ---------- */
+@media (max-width: 760px) {
+    /* hero: smart small buttons side by side */
+    .hero__cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .hero__cta .btn { width: auto; height: 40px; padding: 0 16px; font-size: 12px; letter-spacing: .05em; box-shadow: none; }
+    .hero__cta .btn svg { width: 15px; height: 15px; }
+    .hero__cta .btn--ghost { background: rgba(16, 41, 31, .35); border-color: rgba(245, 242, 234, .7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+    /* hero text: always legible over any photo */
+    .hero--slider .hs-slide::after,
+    .hero__shade { background: linear-gradient(180deg, rgba(10, 23, 17, .55) 0%, rgba(10, 23, 17, .15) 32%, rgba(10, 23, 17, .55) 62%, rgba(10, 23, 17, .92) 100%) !important; opacity: 1; }
+    .hero--slider .hs-copy { justify-content: flex-end; padding-bottom: 96px; }
+    .hs-title { font-size: clamp(32px, 9.4vw, 44px); line-height: 1; margin: 12px 0 12px; max-width: 14ch; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+    .hs-copy .eyebrow { font-size: 11px; letter-spacing: .14em; color: #f1dcc0; }
+    .hero__lead { font-size: 15px; line-height: 1.5; color: #fff; margin-bottom: 18px; text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+
+    /* page & trip headers */
+    .page-hero p, .trip-hero p { color: #f2efe6 !important; font-size: 15px; }
+    .trip-hero::before { background: linear-gradient(0deg, rgba(10, 23, 17, .95), rgba(10, 23, 17, .35) 75%); }
+    .page-hero--image::after { background: linear-gradient(0deg, rgba(16, 41, 31, .94), rgba(16, 41, 31, .55)); }
+
+    /* text on photo cards */
+    .t-card::before, .sb-tile::before, .ptile::before, .dest::before { background: linear-gradient(180deg, rgba(10, 23, 17, .05) 25%, rgba(10, 23, 17, .9) 100%) !important; }
+    .t-card__body h3 { font-size: 22px; }
+    .t-card__meta { color: #e4e9dc; }
+    .sb-tile small, .ptile small { color: #f1dcc0; }
+
+    /* body copy: a touch larger and darker for outdoor reading */
+    body { color: #1f2421; }
+    .muted, .section-head p, .promise__lead, .p-card__note, .quote footer small { color: #4c5650; }
+    p { line-height: 1.6; }
+    .section-head h2, .block-title { line-height: 1.05; letter-spacing: -.005em; }
+    .eyebrow { font-size: 11.5px; }
+    .p-card__name { font-size: 14.5px; line-height: 1.25; }
+    .p-card__brand { color: #b45a2e; }
+}
+@media (max-width: 360px) {
+    .hero__cta .btn { height: 38px; padding: 0 12px; font-size: 11px; }
+    .hs-title { font-size: 30px; }
+}
+@media (max-width: 760px) {
+    .hero__cta { flex-wrap: nowrap; }
+    .hero__cta .btn { padding: 0 13px; font-size: 11.5px; letter-spacing: .04em; white-space: nowrap; }
+    .hero__cta .btn svg { display: none; }
+}
+@media (max-width: 350px) { .hero__cta { flex-wrap: wrap; } }
+@media (max-width: 760px) {
+    .safari-bento .sb-feature { grid-column: 1 / -1; grid-row: span 2; min-height: 0; padding: 22px; }
+    .sb-feature h3 { font-size: 28px; margin: 8px 0 10px; }
+    .sb-feature p { font-size: 14.5px; margin-bottom: 8px; }
+}
+@media (max-width: 760px) { .safari-bento .sb-tile, .safari-bento .sb-tile--tall { grid-row: span 1; min-height: 0; } }
