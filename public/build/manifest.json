@@ -13,12 +13,21 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-nYL03hBU.css",
+    "file": "assets/app-Tl62_ryR.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/theme-tefxia.css": {
+    "file": "assets/theme-tefxia-wEWQsS81.css",
+    "name": "theme-tefxia",
+    "names": [
+      "theme-tefxia.css"
+    ],
+    "src": "resources/css/theme-tefxia.css",
     "isEntry": true
   },
   "resources/js/admin.js": {
@@ -28,7 +37,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BYpQsfLj.js",
+    "file": "assets/app-Cldbe2nu.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

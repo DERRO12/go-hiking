@@ -25,8 +25,8 @@ class PageContent
         return [
             // ================= HOME =================
             'home_hero' => ['page' => 'Home', 'label' => 'Hero', 'fields' => [
-                'eyebrow' => ['text', 'Small heading', 'Outdoor gear & trips · Kampala'],
-                'title' => ['text', 'Headline', 'Your first hike, [done right].'],
+                'eyebrow' => ['text', 'Small heading', 'Tefxia Outdoors · Uganda'],
+                'title' => ['text', 'Headline', 'Your next adventure [starts here].'],
                 'text' => ['textarea', 'Intro text', "Quality camping and hiking gear at fair prices, weekend hire kits, and guided trips with Uganda's friendliest hiking clubs. No experience needed."],
                 'bg_mode' => ['select', 'Background', 'slider', ['slider' => 'Auto-scrolling slides (edit under Content → Hero slides)', 'video' => 'Real video', 'image' => 'Real photo', 'scene' => '3D depth effect on the real photo/video']],
                 'bg_image' => ['image', 'Background photo (when "Photo" is selected, also used as poster for video)', null],
@@ -40,14 +40,41 @@ class PageContent
                 'show_next_trip' => ['checkbox', 'Show the next trip in the facts', '1'],
                 'scroll_label' => ['text', 'Scroll hint', 'Scroll into the forest'],
             ]],
+            'home_tiles' => ['page' => 'Home', 'label' => 'Three tiles under the hero', 'fields' => [
+                'show' => ['checkbox', 'Show this section', '1'],
+                'tiles' => ['items', 'Tiles', [
+                    ['label' => 'Shop outdoor gear', 'sub' => 'Tefxia Gear', 'link' => '/shop', 'image' => '/images/photos/gear_backpack.jpg'],
+                    ['label' => 'Book an adventure', 'sub' => 'Tefxia Adventure', 'link' => '/hikes', 'image' => '/images/photos/camp_sipi.jpg'],
+                    ['label' => 'Plan a safari', 'sub' => 'Tefxia Safaris', 'link' => '/safaris', 'image' => '/images/photos/trip_gorilla.jpg'],
+                ], 'sub' => ['label' => 'Label', 'sub' => 'Small label', 'link' => 'Link', 'image' => 'Image path or URL']],
+            ]],
+            'home_safaris' => ['page' => 'Home', 'label' => 'Uganda safaris section', 'fields' => [
+                'show' => ['checkbox', 'Show this section', '1'],
+                'eyebrow' => ['text', 'Small heading', 'Tefxia Safaris'],
+                'title' => ['text', 'Title', 'Uganda [safaris]'],
+                'feature_title' => ['text', 'Feature card title', 'Uganda safaris'],
+                'feature_text' => ['textarea', 'Feature card text', 'Bespoke safari planning and wildlife expeditions: Murchison Falls, Queen Elizabeth and the gorillas of Bwindi.'],
+                'feature_image' => ['image', 'Feature card photo', '/images/photos/gal_4.jpg'],
+                'button' => ['text', 'Button text', 'Explore safaris'],
+            ]],
+            'home_hikes' => ['page' => 'Home', 'label' => 'Uganda hikes section', 'fields' => [
+                'show' => ['checkbox', 'Show this section', '1'],
+                'eyebrow' => ['text', 'Small heading', 'Tefxia Adventure'],
+                'title' => ['text', 'Title', 'Uganda hikes'],
+                'image' => ['image', 'Photo', '/images/photos/dest_rwenzori.jpg'],
+                'image_label' => ['text', 'Label on the photo', 'Uganda hikes & trails'],
+                'subtitle' => ['text', 'Sub-heading', 'Uganda hikes [& trails]'],
+                'text' => ['textarea', 'Text', 'Guided trail hikes and mountain expeditions: Mount Elgon, the Rwenzoris, Sipi Falls and rainforest walks an hour from Kampala. Every level, honestly graded, with the right gear.'],
+                'button' => ['text', 'Button text', 'Book a hike'],
+            ]],
             'home_strip' => ['page' => 'Home', 'label' => 'Moving strip', 'fields' => [
                 'show' => ['checkbox', 'Show this section', '1'],
                 'items' => ['list', 'Messages (one per line)', "Pre-order gear, in hand in 7–10 days\nHire a full camping kit for the weekend\nPay with MTN or Airtel Mobile Money\nClub codes save your whole crew money\nBeginner-friendly trips every month"],
             ]],
             'home_promise' => ['page' => 'Home', 'label' => 'Why us', 'fields' => [
                 'show' => ['checkbox', 'Show this section', '1'],
-                'eyebrow' => ['text', 'Small heading', 'Why Go Hiking'],
-                'title' => ['text', 'Title', 'First hike. Right gear. [Fair price.]'],
+                'eyebrow' => ['text', 'Small heading', 'Why Tefxia'],
+                'title' => ['text', 'Title', 'Engineered for the wild. [Built for the journey.]'],
                 'text' => ['textarea', 'Text', 'Most people join a hike through a friend and turn up in sneakers and a cotton tee. We fix that. We buy direct from the factories that make the big brands, so a proper rain jacket or tent costs a fraction of what Kampala shops charge.'],
                 'link_label' => ['text', 'Link text', 'Read our story'],
                 'link_url' => ['text', 'Link', '/about'],
@@ -173,6 +200,20 @@ class PageContent
                 ], 'sub' => ['title' => 'Title', 'text' => 'Text']],
             ]],
             'page_trips' => ['page' => 'Inner pages', 'label' => 'Trips', 'fields' => $hero('Hikes, camps and [big days out]', "Run with Uganda's best small hiking clubs. Pick a date, pay with Mobile Money, and your trip's WhatsApp group link lands on your phone straight away.")],
+            'page_safaris' => ['page' => 'Inner pages', 'label' => 'Safaris', 'fields' => $hero('Uganda [safaris]', 'Bespoke safari planning and wildlife expeditions: Murchison Falls, Queen Elizabeth and the mountain gorillas of Bwindi.', 'Tefxia Safaris · Safari planning') + [
+                'promise' => ['items', 'Why book with us', [
+                    ['title' => 'Permits handled', 'text' => 'Gorilla and park permits secured before you pay the balance.'],
+                    ['title' => 'Local guides', 'text' => 'Ugandan driver-guides who know where the lions sleep.'],
+                    ['title' => 'Gear included', 'text' => 'Binoculars, rain shells and daypacks from our own gear room.'],
+                ], 'sub' => ['title' => 'Title', 'text' => 'Text']],
+            ]],
+            'page_hikes' => ['page' => 'Inner pages', 'label' => 'Hikes', 'fields' => $hero('Uganda hikes [& trails]', 'Guided trail hikes and mountain expeditions on Mount Elgon, the Rwenzoris, Sipi Falls and the forests near Kampala.', 'Tefxia Adventure · Camping & experiences') + [
+                'promise' => ['items', 'Why hike with us', [
+                    ['title' => 'Every level', 'text' => 'Easy forest walks to glacier summits, graded honestly.'],
+                    ['title' => 'Right gear', 'text' => 'Hire or buy what you need; we check your kit before you go.'],
+                    ['title' => 'Group links', 'text' => 'Your WhatsApp trip group is sent the moment you pay.'],
+                ], 'sub' => ['title' => 'Title', 'text' => 'Text']],
+            ]],
             'page_calendar' => ['page' => 'Inner pages', 'label' => 'Calendar', 'fields' => $hero('Expedition [calendar]', 'Every departure for the next six months, with seats left. Pick a date and book in a couple of taps.') + [
                 'rules' => ['list', 'Booking rules shown on the calendar', "Book 30+ days ahead for multi-day expeditions\nGorilla permits sell out fast: book 3+ months in advance\nBookings close automatically before departure"],
             ]],

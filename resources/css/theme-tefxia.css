@@ -1,0 +1,185 @@
+
+/* =====================================================================
+   TEFXIA OUTDOORS THEME
+   Forest green #173C32 · Adventure orange #C86A3B · Sand #DBC6A2
+   Cream #F5F2EA · Charcoal #242A27 · Archivo (bold, modern) + Inter
+   ===================================================================== */
+
+body { color: var(--charcoal); background: var(--paper); font-family: var(--sans); }
+h1, h2, h3, h4, h5 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.02; }
+h1, h2, .hs-title, .section-head h2, .page-hero h1, .trip-hero h1, .block-title { text-transform: uppercase; }
+h1, .hs-title, .page-hero h1, .trip-hero h1 { font-weight: 900; letter-spacing: -0.015em; }
+/* the old italic-serif accent becomes the brand orange */
+.serif { font-family: var(--display); font-style: normal; font-weight: inherit; color: var(--ember); letter-spacing: inherit; }
+.hero h1 .serif, .hs-title .serif, .on-dark .serif, .section--dark .serif, .section--pine .serif, .page-hero .serif, .cta-band .serif { color: #e58a5a; }
+.mono { font-family: var(--display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+::selection { background: var(--ember); color: #fff; }
+body::after { opacity: 0.035; }
+
+/* labels */
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.16em; color: var(--ember); }
+.eyebrow::before { background: var(--ember); width: 26px; height: 2px; }
+.on-dark .eyebrow, .eyebrow--light { color: var(--sand); }
+.on-dark .eyebrow::before, .eyebrow--light::before { background: var(--sand); }
+
+/* buttons: squared, uppercase, confident */
+.btn { border-radius: 6px; height: 48px; padding: 0 22px; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+.btn--sm { height: 38px; font-size: 12.5px; padding: 0 16px; }
+.btn--ember { --bg: var(--ember); box-shadow: 0 10px 24px -12px rgba(200, 106, 59, 0.8); }
+.btn--ember:hover { background: var(--ember-d); }
+.btn:hover { transform: translateY(-1px); }
+.btn--light { --bg: var(--paper); --fg: var(--ink); }
+.link-arrow { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 13.5px; color: var(--ink); border-bottom-width: 2px; border-color: var(--ember); }
+.on-dark .link-arrow { color: var(--paper); }
+
+/* announcement + header: solid forest bar like the mockup */
+.announce { background: var(--ember); }
+.header, .header--over, .header.is-scrolled { background: var(--ink); color: var(--paper); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.header.is-scrolled { background: rgba(23, 60, 50, 0.97); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6); }
+.header__in { height: 78px; }
+.nav a { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 12px; border-radius: 6px; position: relative; }
+.nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+.nav a:hover, .nav a.is-active { background: transparent; color: #fff; }
+.nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
+.icon-btn:hover { background: rgba(245, 242, 234, 0.1); }
+.header .logo-on-light { display: none !important; }
+.header .logo-on-dark { display: block !important; }
+@media (max-width: 1080px) { .nav { background: var(--ink); } .nav a { font-size: clamp(24px, 6vw, 36px); letter-spacing: 0.02em; } }
+
+/* brand lockup */
+.brand { gap: 10px; color: inherit; }
+.brand-mark { width: 46px; height: 40px; flex-shrink: 0; }
+.brand-word { display: flex; flex-direction: column; line-height: 0.9; }
+.brand-word b { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: 0.02em; }
+.brand-word small { font-family: var(--display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.34em; padding-top: 3px; margin-top: 3px; border-top: 2px solid var(--ember); }
+
+/* hero */
+.hero { background: var(--ink); }
+.hs-title { font-size: clamp(42px, 7vw, 104px); line-height: 0.95; max-width: 13ch; }
+.hero__lead { font-size: clamp(16px, 1.35vw, 19px); color: rgba(245, 242, 234, 0.88); }
+.hero__coords b, .hs-count b { font-family: var(--display); }
+
+/* category tiles under the hero (Shop gear / Book an adventure / Plan a safari) */
+.pillar-tiles { position: relative; z-index: 6; margin-top: -86px; }
+.pillar-tiles .grid { gap: 14px; }
+.ptile { position: relative; display: flex; align-items: flex-end; min-height: 210px; border-radius: var(--r-l); overflow: hidden; color: #fff; isolation: isolate; box-shadow: 0 24px 50px -28px rgba(16, 41, 31, 0.7); }
+.ptile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+.ptile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(23, 60, 50, 0) 30%, rgba(23, 60, 50, 0.92)); }
+.ptile:hover img { transform: scale(1.07); }
+.ptile__body { width: 100%; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ptile small { display: block; font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: 0.2em; color: var(--sand); margin-bottom: 4px; text-transform: uppercase; }
+.ptile b { font-family: var(--display); font-weight: 800; font-size: clamp(18px, 1.7vw, 22px); text-transform: uppercase; letter-spacing: 0.01em; }
+.ptile .arrow-dot { background: var(--ember); color: #fff; flex-shrink: 0; }
+.ptile:hover .arrow-dot { transform: translateX(4px); }
+@media (max-width: 860px) { .pillar-tiles { margin-top: 24px; } }
+
+/* sections */
+.section--bone { background: #EDE6D6; }
+.section--dark, .section--pine { background: var(--ink); }
+.section-head h2 { font-size: clamp(32px, 4.4vw, 58px); }
+.section-head p { color: var(--muted); }
+
+/* product cards like the mockup: sand image tile, bold name, orange add-to-cart */
+.p-card .media { border-radius: 10px; background: #E9E1CF; aspect-ratio: 1 / 1; }
+.p-card__name { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 17px; letter-spacing: 0.01em; }
+.p-card__brand { font-family: var(--display); color: var(--ember); font-weight: 700; }
+.p-card__price { font-family: var(--display); font-size: 17px; }
+.p-card__cart { margin-top: 10px; align-self: flex-start; }
+.tag { border-radius: 4px; font-family: var(--display); letter-spacing: 0.04em; text-transform: uppercase; font-size: 10.5px; }
+.tag--ember { background: var(--ember); }
+.tag--pine { background: var(--ink); }
+
+/* trip cards */
+.t-card { border-radius: var(--r-l); background: var(--ink); }
+.t-card::before { background: linear-gradient(180deg, rgba(16, 41, 31, 0.05) 25%, rgba(16, 41, 31, 0.92) 100%); }
+.t-card__body h3 { text-transform: uppercase; }
+.t-card__date { border-radius: 8px; background: var(--paper); }
+.t-card:hover .arrow-dot { background: var(--ember); }
+.arrow-dot { background: var(--paper); }
+.diff i.on { background: var(--ember); }
+
+/* safari bento (mockup: big feature card + tall tiles) */
+.safari-bento { display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr 0.9fr; grid-template-rows: 230px 230px; gap: 14px; }
+.sb-tile { position: relative; border-radius: var(--r-l); overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; isolation: isolate; }
+.sb-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+.sb-tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 45%, rgba(16, 41, 31, 0.85)); }
+.sb-tile:hover img { transform: scale(1.06); }
+.sb-tile b { font-family: var(--display); font-weight: 800; font-size: 18px; text-transform: uppercase; }
+.sb-tile small { display: block; color: var(--sand); font-size: 12.5px; font-weight: 600; }
+.sb-tile--tall { grid-row: span 2; }
+.sb-feature { grid-row: span 2; border-radius: var(--r-l); overflow: hidden; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; color: #fff; }
+.sb-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.sb-feature::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 40%, rgba(200, 106, 59, 0.55), rgba(16, 41, 31, 0.82) 75%); }
+.sb-feature h3 { font-size: clamp(30px, 3vw, 44px); text-transform: uppercase; margin: 10px 0 14px; }
+.sb-feature p { color: rgba(245, 242, 234, 0.9); max-width: 30ch; }
+@media (max-width: 1000px) { .safari-bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; } .sb-feature, .sb-tile--tall { grid-row: span 2; } }
+@media (max-width: 600px) { .safari-bento { grid-template-columns: 1fr; } .sb-feature, .sb-tile--tall { grid-row: span 1; min-height: 260px; } }
+
+/* hikes split (mockup: big photo left, copy right) */
+.hike-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hike-split__media { position: relative; border-radius: var(--r-l); overflow: hidden; aspect-ratio: 16 / 10; }
+.hike-split__media img { width: 100%; height: 100%; object-fit: cover; }
+.hike-split__media span { position: absolute; left: 18px; bottom: 16px; color: #fff; font-family: var(--display); font-weight: 800; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+.hike-split h3 { font-size: clamp(28px, 3vw, 42px); text-transform: uppercase; margin: 12px 0 16px; }
+.hike-list { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 8px; }
+.hike-list a { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); transition: border-color 0.25s, transform 0.35s var(--ease); }
+.hike-list a:hover { border-color: var(--ember); transform: translateX(4px); }
+.hike-list b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 14.5px; }
+.hike-list small { display: block; color: var(--muted); font-size: 12.5px; }
+.hike-list em { font-style: normal; font-family: var(--display); font-weight: 800; color: var(--ember); }
+@media (max-width: 900px) { .hike-split { grid-template-columns: 1fr; } }
+
+/* page heroes */
+.page-hero { background: var(--ink); padding-top: 180px; }
+.page-hero h1 { font-size: clamp(38px, 6vw, 84px); }
+.crumbs { font-family: var(--display); font-weight: 600; }
+.page-hero--image::after { background: linear-gradient(0deg, rgba(16, 41, 31, 0.9), rgba(16, 41, 31, 0.35)); }
+
+/* panels, forms, summary */
+.input, .select, .textarea { border-radius: 8px; }
+.summary, .book-card, .panel, .quote, .cta-band { border-radius: var(--r-l); }
+.book-card { background: var(--ink); }
+.summary { background: #EDE6D6; }
+.cta-band { background: var(--ink); }
+.strip { background: var(--ember); }
+.strip__track { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 19px; letter-spacing: 0.02em; }
+.cat:hover { background: var(--ink); border-color: var(--ink); }
+.cat b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 14.5px; }
+.chip.is-active, .filter-list a.is-active, .pager .is-current { background: var(--ink); border-color: var(--ink); }
+.quote blockquote { font-family: var(--sans); font-size: 19px; font-weight: 500; line-height: 1.5; }
+.stat b { font-family: var(--display); font-weight: 900; color: var(--ink); }
+.pillar h3 { text-transform: uppercase; font-size: 19px; }
+.pillar__n { font-family: var(--display); font-weight: 800; }
+.step__dot { font-family: var(--display); font-weight: 800; color: var(--ember); }
+.step h3, .club-perk b, .kpi b { font-family: var(--display); text-transform: uppercase; }
+
+/* savanna silhouette (acacias + Rwenzori/Elgon ridges) */
+.savanna { display: block; width: 100%; height: auto; color: var(--ink); margin-bottom: -2px; }
+.savanna--soft { color: #DCD3BF; }
+
+/* footer: forest with savanna top edge, newsletter */
+.footer { background: var(--ink); color: var(--sage); padding-top: 40px; }
+.footer-sky { background: var(--paper); line-height: 0; }
+.footer h4 { font-family: var(--display); font-weight: 800; letter-spacing: 0.14em; color: var(--paper); }
+.footer__news { border: 0; background: rgba(245, 242, 234, 0.08); border-radius: 8px; padding: 4px 4px 4px 14px; max-width: 420px; }
+.footer__news input { padding: 11px 0; }
+.footer__news button { background: var(--ember); color: #fff; border-radius: 6px; padding: 0 18px; font-family: var(--display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12.5px; }
+.footer__giant { -webkit-text-stroke: 1px rgba(219, 198, 162, 0.18); font-weight: 900; text-transform: uppercase; }
+.footer__tag { font-family: var(--display); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sand); font-size: 12px; margin-top: 10px; }
+.socials a:hover { background: var(--ember); border-color: var(--ember); color: #fff; }
+.wa-float { border-radius: 8px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 13.5px; }
+
+/* sub-brand badges (Tefxia Gear / Adventure / Safaris) */
+.subbrand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; letter-spacing: 0.12em; font-size: 11.5px; text-transform: uppercase; color: var(--ink); }
+.subbrand svg { width: 26px; height: 22px; }
+.on-dark .subbrand { color: var(--sand); }
+
+/* polish pass */
+.pillar-tiles { margin-top: 0; padding-top: 22px; background: var(--paper); }
+.promise h2 .serif, .section-head h2 .serif, .hike-split h3 .serif { color: var(--ember); }
+.hs-copy .hero__lead { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.hs-title { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25); }
+html, body { overflow-x: clip; }
+.footer { overflow: hidden; }
+.footer__giant { font-size: clamp(54px, 12.5vw, 210px); white-space: nowrap; }
+@media (max-width: 900px) { .hero--slider .hs-copy { padding-bottom: 200px; } .hs-title { font-size: clamp(38px, 9vw, 64px); } }

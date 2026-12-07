@@ -134,7 +134,7 @@ class AdminController extends Controller
 
     public const SETTING_GROUPS = [
         'Brand & contact' => [
-            'site_name' => ['label' => 'Site name', 'default' => 'Go Hiking'],
+            'site_name' => ['label' => 'Site name', 'default' => 'Tefxia Outdoors'],
             'tagline' => ['label' => 'Tagline', 'default' => 'First hike. Right gear. Fair price.'],
             'contact_phone' => ['label' => 'Phone'],
             'contact_email' => ['label' => 'Email'],
@@ -174,7 +174,7 @@ class AdminController extends Controller
             'sms_enabled' => ['label' => 'Send SMS', 'type' => 'checkbox'],
             'egosms_username' => ['label' => 'EgoSMS username'],
             'egosms_password' => ['label' => 'EgoSMS password', 'type' => 'secret'],
-            'egosms_sender_id' => ['label' => 'Sender ID', 'default' => 'GoHiking'],
+            'egosms_sender_id' => ['label' => 'Sender ID', 'default' => 'Tefxia'],
             'egosms_sandbox' => ['label' => 'Use EgoSMS sandbox', 'type' => 'checkbox'],
             'egosms_api_url' => ['label' => 'API URL (advanced)', 'default' => 'https://www.egosms.co/api/v1/plain/'],
             'admin_sms_phone' => ['label' => 'Admin phone for new-order alerts'],

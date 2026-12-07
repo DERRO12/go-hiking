@@ -51,7 +51,7 @@ class SmsService
                 'message' => $message,
                 'username' => Setting::get('egosms_username'),
                 'password' => Setting::get('egosms_password'),
-                'sender' => Setting::get('egosms_sender_id', 'GoHiking'),
+                'sender' => Setting::get('egosms_sender_id', 'Tefxia'),
                 'priority' => 0,
             ]);
             $body = trim($response->body());

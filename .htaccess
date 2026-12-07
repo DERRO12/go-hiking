@@ -1,0 +1,11 @@
+# Use this only when the hosting panel can't point the (sub)domain's document root at /public.
+# It sends every request into public/, so .env, vendor/ and the rest of the code are never served.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Belt and braces: never serve dotfiles (e.g. .env) even if rewriting is off
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

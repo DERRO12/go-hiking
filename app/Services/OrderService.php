@@ -100,7 +100,7 @@ class OrderService
 
     public function sendConfirmation(Order $order): void
     {
-        $site = Setting::get('site_name', 'Go Hiking');
+        $site = Setting::get('site_name', 'Tefxia Outdoors');
         $msg = "{$site}: payment received for order {$order->number} (UGX ".number_format($order->total).').';
 
         foreach ($order->joiningDetails() as $d) {
@@ -126,7 +126,7 @@ class OrderService
         if (! Setting::flag('sms_on_status_change')) {
             return;
         }
-        $site = Setting::get('site_name', 'Go Hiking');
+        $site = Setting::get('site_name', 'Tefxia Outdoors');
         $this->sms->send($order->customer_phone, "{$site}: order {$order->number} is now \"{$order->status_label}\".");
     }
 }

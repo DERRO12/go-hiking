@@ -82,6 +82,22 @@
         </div>
     </section>
 
+    {{-- ================= TILES (mockup: Shop gear / Book an adventure / Plan a safari) ================= --}}
+    @if (content('home_tiles.show') && content('home_tiles.tiles'))
+        <section class="pillar-tiles">
+            <div class="wrap">
+                <div class="grid grid--3" data-reveal data-reveal-stagger>
+                    @foreach (content('home_tiles.tiles') as $t)
+                        <a href="{{ url($t['link'] ?? '/') }}" class="ptile">
+                            @if (! empty($t['image']))<img src="{{ media($t['image']) }}" alt="" loading="lazy">@endif
+                            <div class="ptile__body"><div><small>{{ $t['sub'] ?? '' }}</small><b>{{ $t['label'] ?? '' }}</b></div><span class="arrow-dot"><x-icon name="arrow"/></span></div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- ================= STRIP ================= --}}
     @if (content('home_strip.show') && content('home_strip.items'))
         <div class="strip" aria-hidden="true">
@@ -203,7 +219,9 @@
 
     {{-- ================= MOUNTAINS & TRAILS ================= --}}
     @if (content('home_peaks.show') && $peaks->count() > 1)
-        @php($maxM = $peaks->max('metres'))
+        @php
+            $maxM = $peaks->max('metres');
+        @endphp
         <section class="section section--dark on-dark" data-glow>
             <div class="wrap" style="position:relative;z-index:1">
                 <div class="section-head" data-reveal>
@@ -212,7 +230,9 @@
                 </div>
                 <div class="peaks" data-reveal data-reveal-stagger>
                     @foreach ($peaks as $p)
-                        @php($diff = $p->trips->pluck('difficulty')->unique()->map(fn ($d) => ucfirst($d))->implode(' · '))
+                        @php
+                            $diff = $p->trips->pluck('difficulty')->unique()->map(fn ($d) => ucfirst($d))->implode(' · ');
+                        @endphp
                         <a href="{{ route('destinations.show', $p) }}" class="peak" style="--h:{{ max(18, round($p->metres / $maxM * 100)) }}%" tabindex="0">
                             <span class="peak__label"><b>{{ $p->name }}</b>{{ number_format($p->metres) }} m</span>
                             <span class="peak__shape"></span>
@@ -269,6 +289,67 @@
                         @empty
                             <div class="hire-row" style="grid-template-columns:1fr"><div><b>Fleet coming soon</b><small>Call or WhatsApp to arrange transport.</small></div></div>
                         @endforelse
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ================= UGANDA SAFARIS (mockup bento) ================= --}}
+    @if (content('home_safaris.show'))
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div><span class="eyebrow">{{ content('home_safaris.eyebrow') }}</span><h2>{!! fancy(content('home_safaris.title')) !!}</h2></div>
+                    <a href="{{ route('safaris') }}" class="link-arrow">All safaris <x-icon name="arrow"/></a>
+                </div>
+                <div class="safari-bento" data-reveal data-reveal-stagger>
+                    @php
+                        $sTiles = $safariDestinations->concat($destinations->whereNotIn('id', $safariDestinations->pluck('id')))->take(5)->values();
+                    @endphp
+                    @if ($sTiles->get(0))
+                        <a href="{{ route('destinations.show', $sTiles[0]) }}" class="sb-tile sb-tile--tall">@if ($sTiles[0]->image_url)<img src="{{ $sTiles[0]->image_url }}" alt="{{ $sTiles[0]->name }}" loading="lazy">@endif<div><b>{{ $sTiles[0]->name }}</b><small>{{ $sTiles[0]->region }}</small></div></a>
+                    @endif
+                    <div class="sb-feature">
+                        @if (content('home_safaris.feature_image'))<img src="{{ media(content('home_safaris.feature_image')) }}" alt="" loading="lazy">@endif
+                        <span class="subbrand" style="color:var(--sand)"><x-tefxia-mark style="width:26px;height:22px"/>Tefxia Safaris</span>
+                        <h3>{{ content('home_safaris.feature_title') }}</h3>
+                        <p>{{ content('home_safaris.feature_text') }}</p>
+                        <a href="{{ route('safaris') }}" class="btn btn--ember btn--sm" style="margin-top:8px"><span>{{ content('home_safaris.button') }}</span></a>
+                    </div>
+                    @foreach ($sTiles->slice(1, 4) as $d)
+                        <a href="{{ route('destinations.show', $d) }}" class="sb-tile">@if ($d->image_url)<img src="{{ $d->image_url }}" alt="{{ $d->name }}" loading="lazy">@endif<div><b>{{ $d->name }}</b><small>{{ $d->region }}</small></div></a>
+                    @endforeach
+                    @foreach ($safariTrips->take(max(0, 5 - $sTiles->count())) as $st)
+                        <a href="{{ route('trip', $st) }}" class="sb-tile">@if ($st->image_url)<img src="{{ $st->image_url }}" alt="{{ $st->title }}" loading="lazy">@endif<div><b>{{ $st->title }}</b><small>from {{ ugx($st->fromPrice()) }}</small></div></a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ================= UGANDA HIKES (mockup split) ================= --}}
+    @if (content('home_hikes.show'))
+        <section class="section section--bone">
+            <div class="wrap">
+                <div class="section-head" data-reveal><div><span class="eyebrow">{{ content('home_hikes.eyebrow') }}</span><h2>{!! fancy(content('home_hikes.title')) !!}</h2></div></div>
+                <div class="hike-split" data-reveal>
+                    <a href="{{ route('hikes') }}" class="hike-split__media">
+                        @if (content('home_hikes.image'))<img src="{{ media(content('home_hikes.image')) }}" alt="" loading="lazy">@endif
+                        <span>{{ content('home_hikes.image_label') }}</span>
+                    </a>
+                    <div>
+                        <span class="subbrand"><x-tefxia-mark tone="light" style="width:26px;height:22px"/>Tefxia Adventure</span>
+                        <h3>{!! fancy(content('home_hikes.subtitle')) !!}</h3>
+                        <p class="muted">{{ content('home_hikes.text') }}</p>
+                        @if ($hikeTrips->count())
+                            <ul class="hike-list">
+                                @foreach ($hikeTrips as $h)
+                                    <li><a href="{{ route('trip', $h) }}"><span><b>{{ $h->title }}</b><small>{{ $h->nextDate()?->format('D j M') ?? 'Flexible' }} · {{ $h->duration_days }} {{ Str::plural('day', $h->duration_days) }} · {{ ucfirst($h->difficulty) }}</small></span><em>{{ ugx($h->fromPrice()) }}</em></a></li>
+                                @endforeach
+                            </ul>
+                        @endif
+                        <a href="{{ route('hikes') }}" class="btn btn--ember"><span>{{ content('home_hikes.button') }}</span><x-icon name="arrow"/></a>
                     </div>
                 </div>
             </div>

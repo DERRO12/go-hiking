@@ -38,6 +38,9 @@ class SiteController extends Controller
                 ->filter(fn ($d) => $d->metres > 0)->sortBy('metres')->values(),
             'vehicles' => \App\Models\Vehicle::orderBy('sort')->take(3)->get(),
             'slides' => \App\Models\HeroSlide::where('is_active', true)->orderBy('sort')->orderBy('id')->get(),
+            'safariDestinations' => Destination::whereHas('trips', fn ($t) => $t->whereIn('type', ['safari', 'gorilla'])->where('is_active', true))->get(),
+            'safariTrips' => Trip::active()->upcoming()->whereIn('type', ['safari', 'gorilla'])->take(4)->get(),
+            'hikeTrips' => Trip::active()->upcoming()->whereIn('type', ['hike', 'day_trip', 'expedition', 'camping'])->orderBy('start_date')->take(4)->get(),
             'stats' => [
                 'trips' => Trip::count(),
                 'products' => Product::count(),
@@ -114,7 +117,7 @@ class SiteController extends Controller
 
         $sms->notifyAdmin("New enquiry {$ref} ({$data['activity_type']}) from {$data['name']} ".($data['phone'] ?? '').(! empty($data['group_size']) ? ", group of {$data['group_size']}" : '').'.');
         if (! empty($data['phone'])) {
-            $sms->send($data['phone'], \App\Models\Setting::get('site_name', 'Go Hiking').": thanks {$data['name']}, we got your enquiry. Ref {$ref}. We reply within 24 hours.");
+            $sms->send($data['phone'], \App\Models\Setting::get('site_name', 'Tefxia Outdoors').": thanks {$data['name']}, we got your enquiry. Ref {$ref}. We reply within 24 hours.");
         }
 
         return back()->with('success', "Thanks! Your reference is {$ref}. We'll get back to you within 24 hours.");

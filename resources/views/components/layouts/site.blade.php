@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    @php($siteName = setting('site_name', 'Go Hiking'))
+    @php($siteName = setting('site_name', 'Tefxia Outdoors'))
     <title>{{ isset($title) ? $title.' | '.$siteName : $siteName.' | '.setting('tagline', 'First hike. Right gear. Fair price.') }}</title>
     <meta name="description" content="{{ $description ?? 'Outdoor gear, gear hire, guided hikes and campsites in Uganda. Beginner-friendly, fairly priced, delivered to Kampala.' }}">
     <meta property="og:title" content="{{ $title ?? $siteName }}">
@@ -15,8 +15,8 @@
     <link rel="icon" href="{{ setting('favicon') ? media(setting('favicon')) : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1f17'/%3E%3Cpath d='M5 24l8-13 4 6 3-4 7 11z' fill='%23e07a2f'/%3E%3C/svg%3E" }}">
     @if (setting('favicon'))<link rel="apple-touch-icon" href="{{ media(setting('favicon')) }}">@endif
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=bricolage-grotesque:500,600,700|instrument-serif:400,400i|manrope:400,500,600,700,800|jetbrains-mono:400,500&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link href="https://fonts.bunny.net/css?family=archivo:500,600,700,800,900|inter:400,500,600,700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/css/theme-tefxia.css', 'resources/js/app.js'])
     @stack('head')
 </head>
 <body class="{{ setting('announcement') ? 'has-announce' : '' }} {{ setting('effects_3d', '0') === '1' ? 'fx-3d' : 'no-3d' }} {{ $bodyClass ?? '' }}">
@@ -31,13 +31,12 @@
             </a>
             <nav class="nav" aria-label="Main">
                 <a href="{{ route('shop') }}" @class(['is-active' => request()->routeIs('shop', 'product')])>Shop gear</a>
+                <a href="{{ route('trips') }}" @class(['is-active' => request()->routeIs('trips', 'trip', 'calendar')])>Adventures</a>
+                <a href="{{ route('safaris') }}" @class(['is-active' => request()->routeIs('safaris')])>Safaris</a>
+                <a href="{{ route('hikes') }}" @class(['is-active' => request()->routeIs('hikes')])>Hikes</a>
                 <a href="{{ route('rentals') }}" @class(['is-active' => request()->routeIs('rentals')])>Hire</a>
-                <a href="{{ route('trips') }}" @class(['is-active' => request()->routeIs('trips', 'trip')])>Trips</a>
-                <a href="{{ route('calendar') }}" @class(['is-active' => request()->routeIs('calendar')])>Calendar</a>
-                <a href="{{ route('campsites') }}" @class(['is-active' => request()->routeIs('campsites', 'campsite')])>Campsites</a>
-                <a href="{{ route('destinations') }}" @class(['is-active' => request()->routeIs('destinations*')])>Destinations</a>
-                <a href="{{ route('partners') }}" @class(['is-active' => request()->routeIs('partners')])>Clubs</a>
-                <a href="{{ route('blog') }}" @class(['is-active' => request()->routeIs('blog*')])>Journal</a>
+                <a href="{{ route('about') }}" @class(['is-active' => request()->routeIs('about')])>About</a>
+                <a href="{{ route('contact') }}" @class(['is-active' => request()->routeIs('contact', 'inquire')])>Contact</a>
             </nav>
             <div class="header__actions">
                 <a href="{{ auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('account')) : route('login') }}" class="icon-btn" aria-label="Account"><x-icon name="user"/></a>
@@ -45,7 +44,7 @@
                     <x-icon name="bag"/>
                     @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif
                 </a>
-                <a href="{{ route('trips') }}" class="btn btn--ember btn--sm" data-magnetic>Book a hike</a>
+                <a href="{{ route('trips') }}" class="btn btn--ember btn--sm" data-magnetic>Book now</a>
                 <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false"><x-icon name="menu"/></button>
             </div>
         </div>
@@ -67,6 +66,7 @@
         {{ $slot }}
     </main>
 
+    <div class="footer-sky"><x-savanna/></div>
     <footer class="footer">
         <div class="wrap">
             <div class="footer__top">
@@ -74,7 +74,8 @@
                     <a href="{{ route('home') }}" class="brand">
                         <x-brand context="dark"/>
                     </a>
-                    <p style="max-width:34ch">{{ setting('tagline', 'First hike. Right gear. Fair price.') }} {{ content('footer.about') }}</p>
+                    <p class="footer__tag">{{ setting('tagline', 'Gear up. Get out. Explore.') }}</p>
+                    <p style="max-width:34ch">{{ content('footer.about') }}</p>
                     <form class="footer__news" method="POST" action="{{ route('subscribe') }}">
                         @csrf
                         <input name="contact" placeholder="{{ content('footer.newsletter_placeholder') }}" aria-label="Email or phone" required>
@@ -96,6 +97,8 @@
                     <ul>
                         <li><a href="{{ route('shop') }}">Shop gear</a></li>
                         <li><a href="{{ route('rentals') }}">Gear hire</a></li>
+                        <li><a href="{{ route('safaris') }}">Uganda safaris</a></li>
+                        <li><a href="{{ route('hikes') }}">Uganda hikes</a></li>
                         <li><a href="{{ route('trips') }}">Upcoming trips</a></li>
                         <li><a href="{{ route('campsites') }}">Campsites</a></li>
                         <li><a href="{{ route('calendar') }}">Expedition calendar</a></li>

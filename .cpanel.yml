@@ -1,0 +1,7 @@
+---
+# cPanel » Git Version Control » "Deploy HEAD Commit" runs these tasks after "Update from Remote".
+# The repository IS the site folder (~/test.kibokogroup.com), so we only need to run the deploy steps.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/test.kibokogroup.com
+    - /bin/bash $DEPLOYPATH/deploy.sh --no-pull

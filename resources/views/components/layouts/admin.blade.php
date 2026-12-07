@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ $title }} · {{ setting('site_name', 'Go Hiking') }} admin</title>
+    <title>{{ $title }} · {{ setting('site_name', 'Tefxia Outdoors') }} admin</title>
     @if (setting('favicon'))<link rel="icon" href="{{ media(setting('favicon')) }}">@endif
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|manrope:400,500,600,700|jetbrains-mono:400,500&display=swap" rel="stylesheet">

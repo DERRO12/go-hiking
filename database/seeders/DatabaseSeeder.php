@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         // ---------- admin ----------
         $admin = User::updateOrCreate(
             ['email' => env('ADMIN_EMAIL', 'admin@gohiking.test')],
-            ['name' => 'Go Hiking Admin', 'username' => env('ADMIN_USERNAME', 'admin'), 'phone' => '0700000000', 'role' => 'admin', 'password' => env('ADMIN_PASSWORD', Str::random(16))]
+            ['name' => 'Tefxia Admin', 'username' => env('ADMIN_USERNAME', 'admin'), 'phone' => '0700000000', 'role' => 'admin', 'password' => env('ADMIN_PASSWORD', Str::random(16))]
         );
         // A pre-hashed (bcrypt) admin password can be supplied as ADMIN_PASSWORD_HASH; it is stored as-is.
         if ($hash = env('ADMIN_PASSWORD_HASH')) {
@@ -38,10 +38,10 @@ class DatabaseSeeder extends Seeder
 
         // ---------- settings ----------
         $settings = [
-            'site_name' => 'Go Hiking',
-            'tagline' => 'First hike. Right gear. Fair price.',
+            'site_name' => 'Tefxia Outdoors',
+            'tagline' => 'Gear up. Get out. Explore.',
             'contact_phone' => '+256 700 000 000',
-            'contact_email' => 'hello@gohiking.ug',
+            'contact_email' => 'hello@tefxia.com',
             'address' => 'Kisementi, Kampala',
             'opening_hours' => 'Mon–Sat, 9am–6pm',
             'whatsapp_number' => '256700000000',
@@ -50,8 +50,8 @@ class DatabaseSeeder extends Seeder
             'manual_payment_enabled' => '1',
             'momo_mtn_number' => '0770 000 000',
             'momo_airtel_number' => '0750 000 000',
-            'momo_account_name' => 'Go Hiking Ltd',
-            'egosms_sender_id' => 'GoHiking',
+            'momo_account_name' => 'Tefxia Outdoors Ltd',
+            'egosms_sender_id' => 'Tefxia',
             'sms_enabled' => '0',
             'sms_on_status_change' => '1',
         ];
@@ -197,7 +197,7 @@ class DatabaseSeeder extends Seeder
                 'booking_deadline' => $start->copy()->subDays(2)->setTime(18, 0),
                 'requirements' => $diff === 'easy' ? "No experience needed\nAble to walk 3–4 hours with breaks" : "Regular exercise in the weeks before\nNational ID or passport\nYellow fever card for park entry",
                 'cancellation_policy' => "Full refund up to 7 days before departure.\n50% refund 3–6 days before.\nNo refund within 48 hours, but you can transfer your seat to a friend.",
-                'joining_info' => "Arrive 15 minutes early at the Kisementi parking lot, look for the green Go Hiking banner.\nBring your ID, water and snacks. Hire gear is collected the evening before.\nEmergency line on the day: the trip leader's phone above.",
+                'joining_info' => "Arrive 15 minutes early at the Kisementi parking lot, look for the green Tefxia Outdoors banner.\nBring your ID, water and snacks. Hire gear is collected the evening before.\nEmergency line on the day: the trip leader's phone above.",
                 'faqs' => [
                     ['question' => 'Is transport included?', 'answer' => 'Yes, return transport from Kampala is included.'],
                     ['question' => 'What if it rains?', 'answer' => 'We hike in light rain (bring a rain jacket). If conditions are unsafe we reschedule and you keep your seat.'],
@@ -307,7 +307,7 @@ class DatabaseSeeder extends Seeder
             ['Trip report: three waterfalls in one day at Sipi', 'Trip reports', 'Mud, laughter and a 100 m waterfall. How 18 first-timers conquered Sipi.'],
         ] as $i => [$title, $cat, $excerpt]) {
             Post::updateOrCreate(['slug' => Str::slug($title)], [
-                'title' => $title, 'category' => $cat, 'excerpt' => $excerpt, 'author' => 'Go Hiking team',
+                'title' => $title, 'category' => $cat, 'excerpt' => $excerpt, 'author' => 'Tefxia Outdoors team',
                 'body' => '<p>'.$excerpt.'</p><h2>The short version</h2><p>Start with a rain jacket, shoes with real grip and a small day pack. Everything else can be hired until you know you love it.</p><blockquote>The best gear is the gear that gets you out there.</blockquote><p>Questions? Message us on WhatsApp and we will help you put a kit together for your budget.</p>',
                 'published_at' => now()->subDays(($i + 1) * 9), 'is_published' => true,
             ]);
@@ -340,7 +340,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // ---------- pages ----------
-        Page::firstOrCreate(['slug' => 'about'], ['title' => 'About', 'in_footer' => false, 'body' => '<p>Go Hiking started on a muddy trail at Sipi, watching half our group slide downhill in sneakers.</p><p>Most people in Kampala get into hiking through a friend, and nobody tells them what to bring. The gear that is available is either too expensive, re-sold at two or three times its real price, or simply not right for our weather.</p><h2>So we fixed the supply chain</h2><p>We buy direct from the factories that make gear for the big outdoor brands, pre-order only what our customers need, and pass the savings on. Your rain jacket, tent or boots arrive in 7–10 days for a fraction of the usual price.</p><h2>And we partner with the clubs</h2><p>Uganda already has brilliant hiking clubs. Instead of competing, we gear them up: discount codes for members, commission for organisers, and kit for trip leaders.</p>']);
+        Page::firstOrCreate(['slug' => 'about'], ['title' => 'About', 'in_footer' => false, 'body' => '<p>Tefxia Outdoors started on a muddy trail at Sipi, watching half our group slide downhill in sneakers.</p><p>Most people in Kampala get into hiking through a friend, and nobody tells them what to bring. The gear that is available is either too expensive, re-sold at two or three times its real price, or simply not right for our weather.</p><h2>So we fixed the supply chain</h2><p>We buy direct from the factories that make gear for the big outdoor brands, pre-order only what our customers need, and pass the savings on. Your rain jacket, tent or boots arrive in 7–10 days for a fraction of the usual price.</p><h2>And we partner with the clubs</h2><p>Uganda already has brilliant hiking clubs. Instead of competing, we gear them up: discount codes for members, commission for organisers, and kit for trip leaders.</p>']);
         Page::firstOrCreate(['slug' => 'terms'], ['title' => 'Terms & conditions', 'body' => '<p>Edit your terms in the admin panel under Pages.</p>']);
         Page::firstOrCreate(['slug' => 'hire-policy'], ['title' => 'Hire policy', 'body' => '<p>Edit your gear hire policy in the admin panel under Pages.</p>']);
         Page::firstOrCreate(['slug' => 'cancellation-policy'], ['title' => 'Cancellation policy', 'body' => '<p>Full refund up to 7 days before departure. 50% refund 3–6 days before. No refund within 48 hours, but you can transfer your seat. Park and gorilla permits follow UWA rules. Edit this page in the admin panel.</p>']);

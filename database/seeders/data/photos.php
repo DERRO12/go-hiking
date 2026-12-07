@@ -542,4 +542,44 @@ return array (
     'license_url' => 'https://creativecommons.org/publicdomain/zero/1.0/',
     'local' => '/videos/murchison-falls.webm',
   ),
+  'dest_murchison' => 
+  array (
+    'url' => 'https://commons.wikimedia.org/wiki/Special:FilePath/Murchison_Falls_from_above.jpg',
+    'title' => 'Murchison Falls from above.jpg',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Murchison_Falls_from_above.jpg',
+    'author' => 'Oliver Sedlacek',
+    'license' => 'Public domain',
+    'license_url' => '',
+    'local' => '/images/photos/dest_murchison.jpg',
+  ),
+  'trip_murchison' => 
+  array (
+    'url' => 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Power_of_the_Nile_Before_Murchison_Falls_08.jpg',
+    'title' => 'The Power of the Nile Before Murchison Falls 08.jpg',
+    'page' => 'https://commons.wikimedia.org/wiki/File:The_Power_of_the_Nile_Before_Murchison_Falls_08.jpg',
+    'author' => 'BMKME',
+    'license' => 'CC0',
+    'license_url' => 'https://creativecommons.org/publicdomain/zero/1.0/',
+    'local' => '/images/photos/trip_murchison.jpg',
+  ),
+  'dest_qenp' => 
+  array (
+    'url' => 'https://commons.wikimedia.org/wiki/Special:FilePath/Tree-climbing_lions_%28Panthera_leo%29.jpg',
+    'title' => 'Tree-climbing lions (Panthera leo).jpg',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Tree-climbing_lions_(Panthera_leo).jpg',
+    'author' => 'Charles J. Sharp',
+    'license' => 'CC BY-SA 4.0',
+    'license_url' => 'https://creativecommons.org/licenses/by-sa/4.0',
+    'local' => '/images/photos/dest_qenp.jpg',
+  ),
+  'trip_qenp' => 
+  array (
+    'url' => 'https://commons.wikimedia.org/wiki/Special:FilePath/Lion_in_Queen_Elizabeth_National_Park_Uganda_01.jpg',
+    'title' => 'Lion in Queen Elizabeth National Park Uganda 01.jpg',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Lion_in_Queen_Elizabeth_National_Park_Uganda_01.jpg',
+    'author' => 'Alvinategyeka',
+    'license' => 'CC0',
+    'license_url' => 'https://creativecommons.org/publicdomain/zero/1.0/',
+    'local' => '/images/photos/trip_qenp.jpg',
+  ),
 );

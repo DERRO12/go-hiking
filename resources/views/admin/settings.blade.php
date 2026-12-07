@@ -12,8 +12,8 @@
                     <div class="muted" style="margin-top:0;line-height:1.7">
                         <b style="color:var(--ink)">How to get the keys (5 minutes):</b>
                         <ol style="margin:6px 0 14px;padding-left:20px">
-                            <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="text-decoration:underline">Google Cloud Console → Credentials</a> and create a project (e.g. "Go Hiking").</li>
-                            <li>Set up the <b>OAuth consent screen</b>: External, app name "{{ setting('site_name', 'Go Hiking') }}", your support email.</li>
+                            <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="text-decoration:underline">Google Cloud Console → Credentials</a> and create a project (e.g. "Tefxia Outdoors").</li>
+                            <li>Set up the <b>OAuth consent screen</b>: External, app name "{{ setting('site_name', 'Tefxia Outdoors') }}", your support email.</li>
                             <li><b>Create credentials → OAuth client ID</b> → Application type <b>Web application</b>.</li>
                             <li>Under <b>Authorized redirect URIs</b> add exactly: <code class="mono" style="background:var(--bone);padding:2px 6px;border-radius:5px">{{ route('auth.google.callback') }}</code><br><small>Add your live domain's version too when you go live, e.g. https://yourdomain.com/auth/google/callback</small></li>
                             <li>Copy the <b>Client ID</b> and <b>Client secret</b> into the boxes below, tick the box and save.</li>

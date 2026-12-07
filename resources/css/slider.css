@@ -47,3 +47,12 @@
 .hs-gl { position: absolute; inset: 0; width: 100% !important; height: 100% !important; z-index: 0; display: block; }
 .hs-gl-on .hs-media { opacity: 0; }
 .hs-gl-on .hs-slide { background: none; }
+
+/* slide copy entrance (CSS, so it always finishes even when JS timers are throttled) */
+.hero--slider .hs-copy > * { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.hero--slider .hs-slide.is-active .hs-copy > * { opacity: 1; transform: none; }
+.hero--slider .hs-slide.is-active .hs-copy > :nth-child(1) { transition-delay: .25s; }
+.hero--slider .hs-slide.is-active .hs-copy > :nth-child(2) { transition-delay: .35s; }
+.hero--slider .hs-slide.is-active .hs-copy > :nth-child(3) { transition-delay: .45s; }
+.hero--slider .hs-slide.is-active .hs-copy > :nth-child(4) { transition-delay: .55s; }
+@media (prefers-reduced-motion: reduce) { .hero--slider .hs-copy > * { transition: none; opacity: 1; transform: none; } }

@@ -31,6 +31,8 @@ Route::get('/shop/{product}', [CatalogController::class, 'product'])->name('prod
 Route::get('/hire', [CatalogController::class, 'rentals'])->name('rentals');
 Route::get('/trips', [CatalogController::class, 'trips'])->name('trips');
 Route::get('/trips/{trip}', [CatalogController::class, 'trip'])->name('trip');
+Route::get('/safaris', [CatalogController::class, 'safaris'])->name('safaris');
+Route::get('/hikes', [CatalogController::class, 'hikes'])->name('hikes');
 Route::get('/calendar', [CatalogController::class, 'calendar'])->name('calendar');
 Route::get('/calendar.ics', [CatalogController::class, 'ics'])->name('calendar.ics');
 Route::get('/inquire', [SiteController::class, 'inquire'])->name('inquire');

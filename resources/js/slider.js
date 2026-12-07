@@ -1,5 +1,3 @@
-import { gsap } from 'gsap';
-
 // Auto-scrolling hero slides: crossfade + slow zoom on real photos/videos, progress bars,
 // arrows, keyboard, swipe, pause button, pause while reading (hover on the text).
 export function initHeroSlider(hero) {
@@ -93,11 +91,6 @@ export function initHeroSlider(hero) {
         slides[(i + 1) % slides.length].querySelector('img')?.removeAttribute('loading');
         if (counter) counter.textContent = String(i + 1).padStart(2, '0');
         hero.dispatchEvent(new CustomEvent('hs:change', { detail: { index: i } }));
-        if (!reduceMotion) {
-            gsap.fromTo(cur.querySelectorAll('.eyebrow, .hs-title, .hero__lead, .hero__cta'),
-                { y: 28, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
-        }
         schedule(duration(i));
     }
 

@@ -1,7 +1,7 @@
 @props(['context' => 'auto'])
 {{-- context: "dark" (dark background), "light" (light background) or "auto" (header: swaps on scroll) --}}
 @php
-    $name = setting('site_name', 'Go Hiking');
+    $name = setting('site_name', 'Tefxia Outdoors');
     $onDark = setting('logo');                       // logo for dark backgrounds
     $onLight = setting('logo_light_bg') ?: $onDark;  // logo for light backgrounds
     $onDark = $onDark ?: $onLight;
@@ -19,6 +19,6 @@
     @endif
     @if ($showName)<span>{{ $name }}</span>@endif
 @else
-    <svg viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16" stroke="currentColor" stroke-opacity=".35"/><path d="M6 24l7.5-11.5 4.2 6.2 2.8-3.7L28 24H6z" fill="currentColor"/><circle cx="23.5" cy="10" r="2.3" fill="#e07a2f"/></svg>
-    <span>{{ $name }}</span>
+    <x-tefxia-mark :tone="$context === 'light' ? 'light' : 'dark'"/>
+    <span class="brand-word"><b>{{ strtoupper(strtok($name, ' ')) }}</b>@if (str_contains(trim($name), ' '))<small>{{ strtoupper(trim(substr(trim($name), strpos(trim($name), ' ')))) }}</small>@endif</span>
 @endif

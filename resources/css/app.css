@@ -1,31 +1,34 @@
 @import './slider.css';
-/* Go Hiking: forest design system */
+/* Tefxia Outdoors: forest design system */
 
 :root {
-    --ink: #0e1f17;
-    --night: #0a1711;
-    --pine: #173726;
-    --fern: #2f5a3a;
-    --moss: #6b8f5e;
-    --sage: #b7c4a5;
-    --lichen: #dfe5d3;
-    --bone: #f3f0e7;
-    --paper: #faf8f2;
-    --ember: #e07a2f;
-    --ember-d: #c4621c;
-    --clay: #b4552a;
-    --line: rgba(14, 31, 23, 0.12);
-    --line-l: rgba(243, 240, 231, 0.14);
-    --muted: #5d6b61;
+    /* Tefxia Outdoors palette */
+    --ink: #173C32;      /* forest green: dark surfaces, primary buttons */
+    --night: #10291f;
+    --pine: #1d4a3d;
+    --fern: #2c5d4c;
+    --moss: #6e8f6b;
+    --sage: #cfd8c8;     /* light text on green */
+    --lichen: #ece3cf;   /* light sand */
+    --bone: #F5F2EA;     /* cream white */
+    --paper: #F5F2EA;
+    --sand: #DBC6A2;     /* sand beige */
+    --charcoal: #242A27; /* body text */
+    --ember: #C86A3B;    /* adventure orange */
+    --ember-d: #a9552b;
+    --clay: #a9552b;
+    --line: rgba(36, 42, 39, 0.12);
+    --line-l: rgba(245, 242, 234, 0.16);
+    --muted: #5c6660;
 
-    --display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
-    --serif: 'Instrument Serif', Georgia, serif;
-    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --display: 'Archivo', 'Inter', system-ui, sans-serif;
+    --serif: 'Archivo', 'Inter', system-ui, sans-serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Archivo', 'Inter', system-ui, sans-serif;
 
     --r-s: 6px;
-    --r: 14px;
-    --r-l: 22px;
+    --r: 10px;
+    --r-l: 16px;
     --wrap: 1320px;
     --gut: clamp(18px, 4vw, 48px);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);

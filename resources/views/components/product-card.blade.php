@@ -35,7 +35,7 @@
                 <input type="hidden" name="kind" value="gear"><input type="hidden" name="id" value="{{ $product->id }}">
                 <button class="btn btn--light">Add to bag</button>
             </form>
-            <a href="{{ wa_link('Hi Go Hiking, I would like to order: '.$product->name.' ('.ugx($product->price).') '.route('product', $product)) }}" target="_blank" rel="noopener" class="btn btn--wa" style="flex:0 0 42px;padding:0" aria-label="Order on WhatsApp"><x-icon name="whatsapp"/></a>
+            <a href="{{ wa_link('Hi Tefxia Outdoors, I would like to order: '.$product->name.' ('.ugx($product->price).') '.route('product', $product)) }}" target="_blank" rel="noopener" class="btn btn--wa" style="flex:0 0 42px;padding:0" aria-label="Order on WhatsApp"><x-icon name="whatsapp"/></a>
         @endif
     </div>
     <div class="p-card__body">
@@ -43,6 +43,7 @@
         <a href="{{ route('product', $product) }}" class="p-card__name">{{ $product->name }}</a>
         @if ($mode === 'hire')
             <div class="p-card__price">{{ ugx($product->rent_price_per_day) }} <span class="muted" style="font-weight:500;font-size:14px">/ day</span></div>
+            <a href="{{ route('product', $product) }}#hire" class="btn btn--ember btn--sm p-card__cart"><span>Pick dates</span></a>
         @else
             @php
                 [$minP, $maxP] = $product->priceRange();
@@ -56,6 +57,15 @@
             @endif
             @if ($product->availability === 'preorder')
                 <span class="p-card__note">Ships in {{ $product->lead_time_days }} days</span>
+            @endif
+            @if ($product->hasVariants())
+                <a href="{{ route('product', $product) }}" class="btn btn--ember btn--sm p-card__cart"><span>Choose options</span></a>
+            @elseif ($product->availability !== 'out_of_stock')
+                <form method="POST" action="{{ route('cart.add') }}" class="p-card__cart">
+                    @csrf
+                    <input type="hidden" name="kind" value="gear"><input type="hidden" name="id" value="{{ $product->id }}">
+                    <button class="btn btn--ember btn--sm"><span>Add to cart</span></button>
+                </form>
             @endif
         @endif
     </div>
