@@ -150,3 +150,90 @@
     .pdp__tabs button { height: auto; min-height: 42px; padding: 6px 8px; font-size: 12px; line-height: 1.2; }
     .empty { padding: 44px 16px; }
 }
+
+/* small-phone fixes found by the 320–430px sweep */
+@media (max-width: 760px) {
+    .toolbar { align-items: stretch !important; min-width: 0; }
+    .toolbar > * { max-width: 100%; min-width: 0; }
+    .toolbar > div[style] { flex-wrap: nowrap !important; }
+    .toolbar > div[style] .select { flex: 1; min-width: 0; }
+
+    /* mountains & trails: scroll sideways, no hover cards on touch */
+    .peaks { overflow-x: auto; overflow-y: hidden; padding-top: 56px; gap: 10px; scrollbar-width: none; margin: 0 calc(-1 * var(--gut)); padding-left: var(--gut); padding-right: var(--gut); height: 300px; }
+    .peaks::-webkit-scrollbar { display: none; }
+    .peak { flex: 0 0 74px; }
+    .peak__card { display: none; }
+    .peak__label { font-size: 9.5px; }
+    .peak__label b { font-size: 11.5px; white-space: normal; width: 90px; }
+
+    /* quantity + add-to-bag row wraps on narrow phones */
+    .pdp__box form > div[style*="display:flex"] { flex-wrap: wrap; }
+    .pdp__box form > div[style*="display:flex"] .btn { flex: 1 1 160px; min-width: 0; }
+}
+@media (max-width: 360px) {
+    :root { --gut: 14px; }
+    .hs-title { font-size: 34px; }
+    .brand-word b { font-size: 16px; }
+    .section-head h2 { font-size: 26px; }
+    .grid--4:has(.p-card), .grid--3:has(.p-card) { grid-template-columns: 1fr 1fr; gap: 14px 8px; }
+    .p-card__cart .btn { font-size: 10.5px; letter-spacing: .03em; }
+    .stepper button { width: 38px; }
+    .tabbar a { font-size: 9px; }
+}
+
+/* phones held sideways: short screens */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero { height: auto; min-height: 100svh; }
+    .hero--slider { min-height: 520px; }
+    .hs-title { font-size: clamp(30px, 6vw, 46px); margin: 10px 0 12px; }
+    .hero__lead { display: none; }
+    .hero--slider .hs-copy { padding-bottom: 110px; padding-top: 70px; }
+    .hero__cta { flex-direction: row; }
+    .hero__cta .btn { width: auto; }
+    .tabbar { padding-top: 2px; padding-bottom: calc(2px + env(safe-area-inset-bottom)); }
+    .tabbar a { height: 42px; flex-direction: row; gap: 6px; }
+    .m-buybar { bottom: calc(52px + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+    .page-hero { padding-top: 90px; }
+}
+
+/* tablets (portrait): keep the desktop look but roomier touch targets */
+@media (min-width: 761px) and (max-width: 1080px) {
+    .grid--4:has(.p-card) { grid-template-columns: repeat(3, 1fr); }
+    .btn { min-height: 46px; }
+    .safari-bento { grid-auto-rows: 210px; }
+}
+@media (max-width: 860px) {
+    .cta-band[style] { grid-template-columns: 1fr !important; }
+    .hire-row > * { min-width: 0; }
+    .hire-row b { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+    .hire-row { grid-template-columns: 56px 1fr; }
+    .hire-row .media { width: 56px; height: 56px; }
+    .hire-row .price { grid-column: 2; text-align: left; }
+    .hire-row[style] { grid-template-columns: 1fr auto !important; }
+    .hire-row[style] .price { grid-column: auto; text-align: right; }
+}
+.form-grid > *, .field { min-width: 0; }
+.input, .select, .textarea { max-width: 100%; min-width: 0; }
+.auth__art .trailmap { width: 100%; aspect-ratio: auto; }
+@media (max-width: 420px) {
+    .steps { grid-template-columns: 1fr; row-gap: 28px; }
+    .step h3 { font-size: 19px; }
+    .club-perks { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+    .dest { padding: 14px; }
+    .dest h3 { font-size: 18px; overflow-wrap: anywhere; }
+    .dest > div { min-width: 0; }
+    .btn { white-space: normal; text-align: center; line-height: 1.15; }
+}
+@media (max-width: 420px) {
+    .pdp__price { font-size: 24px; flex-wrap: wrap; gap: 4px 10px; }
+    .pdp__price > span, .pdp__price s { white-space: nowrap; }
+    .pdp__price s { font-size: 15px; }
+    .hero__meta { display: none; }
+    .hs-controls { bottom: 22px; }
+    .hero--slider .hs-copy { padding-bottom: 110px; }
+}
