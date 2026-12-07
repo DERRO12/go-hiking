@@ -43,9 +43,9 @@ class PageContent
             'home_tiles' => ['page' => 'Home', 'label' => 'Three tiles under the hero', 'fields' => [
                 'show' => ['checkbox', 'Show this section', '1'],
                 'tiles' => ['items', 'Tiles', [
-                    ['label' => 'Shop outdoor gear', 'sub' => 'Tefxia Gear', 'link' => '/shop', 'image' => '/images/photos/gear_backpack.jpg'],
-                    ['label' => 'Book an adventure', 'sub' => 'Tefxia Adventure', 'link' => '/hikes', 'image' => '/images/photos/camp_sipi.jpg'],
-                    ['label' => 'Plan a safari', 'sub' => 'Tefxia Safaris', 'link' => '/safaris', 'image' => '/images/photos/trip_gorilla.jpg'],
+                    ['label' => 'Shop outdoor gear', 'sub' => 'Tefxia Gear', 'link' => '/shop', 'image' => '/images/brand/tile-gear.jpg'],
+                    ['label' => 'Book an adventure', 'sub' => 'Tefxia Adventure', 'link' => '/hikes', 'image' => '/images/brand/tile-adventure.jpg'],
+                    ['label' => 'Plan a safari', 'sub' => 'Tefxia Safaris', 'link' => '/safaris', 'image' => '/images/brand/tile-safari.jpg'],
                 ], 'sub' => ['label' => 'Label', 'sub' => 'Small label', 'link' => 'Link', 'image' => 'Image path or URL']],
             ]],
             'home_safaris' => ['page' => 'Home', 'label' => 'Uganda safaris section', 'fields' => [
@@ -54,14 +54,14 @@ class PageContent
                 'title' => ['text', 'Title', 'Uganda [safaris]'],
                 'feature_title' => ['text', 'Feature card title', 'Uganda safaris'],
                 'feature_text' => ['textarea', 'Feature card text', 'Bespoke safari planning and wildlife expeditions: Murchison Falls, Queen Elizabeth and the gorillas of Bwindi.'],
-                'feature_image' => ['image', 'Feature card photo', '/images/photos/gal_4.jpg'],
+                'feature_image' => ['image', 'Feature card photo', '/images/brand/safari-lions.jpg'],
                 'button' => ['text', 'Button text', 'Explore safaris'],
             ]],
             'home_hikes' => ['page' => 'Home', 'label' => 'Uganda hikes section', 'fields' => [
                 'show' => ['checkbox', 'Show this section', '1'],
                 'eyebrow' => ['text', 'Small heading', 'Tefxia Adventure'],
                 'title' => ['text', 'Title', 'Uganda hikes'],
-                'image' => ['image', 'Photo', '/images/photos/dest_rwenzori.jpg'],
+                'image' => ['image', 'Photo', '/images/brand/hikes-forest.jpg'],
                 'image_label' => ['text', 'Label on the photo', 'Uganda hikes & trails'],
                 'subtitle' => ['text', 'Sub-heading', 'Uganda hikes [& trails]'],
                 'text' => ['textarea', 'Text', 'Guided trail hikes and mountain expeditions: Mount Elgon, the Rwenzoris, Sipi Falls and rainforest walks an hour from Kampala. Every level, honestly graded, with the right gear.'],

@@ -52,8 +52,8 @@ class PhotoSeeder extends Seeder
             foreach ($slides as $i => [$eyebrow, $title, $text, $photo, $l1, $h1, $l2, $h2, $align]) {
                 \App\Models\HeroSlide::create([
                     'eyebrow' => $eyebrow, 'title' => $title, 'text' => $text,
-                    'image' => $photo === 'hero' ? $big('hero') : $u($photo),
-                    'video' => $i === 0 && $local('video_hero') ? $local('video_hero') : null,
+                    'image' => [0 => '/images/brand/hero-tent-sunset.jpg', 1 => '/images/brand/hero-hikers-sipi.jpg'][$i] ?? ($photo === 'hero' ? $big('hero') : $u($photo)),
+                    'video' => null,
                     'cta1_label' => $l1, 'cta1_link' => $h1, 'cta2_label' => $l2, 'cta2_link' => $h2,
                     'align' => $align, 'seconds' => $i === 0 ? 9 : 7, 'sort' => $i, 'is_active' => true,
                 ]);
@@ -65,9 +65,6 @@ class PhotoSeeder extends Seeder
                 if ($s->image && in_array($s->image, [$p['url'], str_replace('/1280px-', '/1920px-', $p['url'])], true) && $local($k)) {
                     $s->update(['image' => $local($k)]);
                 }
-            }
-            if ($s->sort === 0 && ! $s->video && $local('video_hero')) {
-                $s->update(['video' => $local('video_hero')]);
             }
         }
 
