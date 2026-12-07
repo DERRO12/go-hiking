@@ -216,7 +216,7 @@ class AdminController extends Controller
                     }
                 } elseif ($type === 'image') {
                     if ($request->hasFile($key)) {
-                        $request->validate([$key => 'file|mimes:png,jpg,jpeg,webp,svg,ico|max:4096']);
+                        $request->validate([$key => 'file|mimes:png,jpg,jpeg,webp,svg,ico|max:20480']);
                         Setting::put($key, $request->file($key)->store('uploads/brand', 'public'));
                     } elseif ($request->boolean($key.'_remove')) {
                         Setting::put($key, null);
@@ -261,7 +261,7 @@ class AdminController extends Controller
                 case 'image':
                 case 'video':
                     if ($request->hasFile($field)) {
-                        $request->validate([$field => $type === 'image' ? 'image|max:8192' : 'file|mimetypes:video/mp4,video/webm|max:51200']);
+                        $request->validate([$field => $type === 'image' ? 'image|max:20480' : 'file|mimetypes:video/mp4,video/webm|max:51200']);
                         Setting::put($key, $request->file($field)->store('uploads/content', 'public'));
                     } elseif ($request->filled($field.'_url')) {
                         Setting::put($key, $request->input($field.'_url'));

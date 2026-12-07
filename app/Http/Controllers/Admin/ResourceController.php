@@ -117,7 +117,7 @@ class ResourceController extends Controller
                     'is_active' => ! empty($row['is_active']),
                 ];
                 if ($request->hasFile("variant_images.$id")) {
-                    $request->validate(["variant_images.$id" => 'image|max:6144']);
+                    $request->validate(["variant_images.$id" => 'image|max:20480']);
                     $data['image'] = $request->file("variant_images.$id")->store('uploads/variants', 'public');
                 } elseif (! empty($row['image_remove'])) {
                     $data['image'] = null;
@@ -190,12 +190,12 @@ class ResourceController extends Controller
             }
             $rule = $f['rules'] ?? 'nullable';
             if ($f['type'] === 'image') {
-                $rules[$name] = 'nullable|image|max:6144';
+                $rules[$name] = 'nullable|image|max:20480';
                 $rules[$name.'_url'] = 'nullable|string|max:500';
                 continue;
             }
             if ($f['type'] === 'gallery') {
-                $rules[$name.'.*'] = 'nullable|image|max:6144';
+                $rules[$name.'.*'] = 'nullable|image|max:20480';
                 continue;
             }
             if ($f['type'] === 'videos') {

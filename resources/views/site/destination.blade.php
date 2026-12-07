@@ -1,6 +1,6 @@
 <x-layouts.site :title="$destination->name" :description="$destination->summary" :over-hero="true">
     <section class="trip-hero" style="min-height:70svh">
-        <x-media :src="$destination->image_url" :seed="$destination->slug" :alt="$destination->name" :dark="true" data-parallax="10"/>
+        <x-media :src="$destination->image_url" :seed="$destination->slug" :alt="$destination->name" :dark="true"/>
         <div class="wrap">
             <div class="crumbs"><a href="{{ route('destinations') }}">Destinations</a> / <span>{{ $destination->region }}</span></div>
             <h1 data-split>{{ $destination->name }}</h1>

@@ -2,8 +2,8 @@
 .hero--slider .hs-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s var(--ease), visibility 0s 1.2s; }
 .hero--slider .hs-slide.is-active { opacity: 1; visibility: visible; transition: opacity 1.2s var(--ease), visibility 0s; z-index: 1; }
 .hs-media { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
-.hs-media img, .hs-media video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); transition: transform 9s linear; }
-.hs-slide.is-active .hs-media img, .hs-slide.is-active .hs-media video { transform: scale(1); }
+.hs-media img, .hs-media video { width: 100%; height: 100%; object-fit: cover; transform: none; }
+.hs-slide.is-active .hs-media img, .hs-slide.is-active .hs-media video { transform: none; }
 .hero--slider .hero__shade { z-index: 2; }
 .hero--slider .hs-slide .hs-copy { position: relative; z-index: 3; }
 .hero--slider .hs-slide.is-active .hs-copy { z-index: 3; }

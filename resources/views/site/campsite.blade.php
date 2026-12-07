@@ -1,6 +1,6 @@
 <x-layouts.site :title="$campsite->name" :description="$campsite->summary" :og-image="$campsite->image_url" :over-hero="true">
     <section class="trip-hero" style="min-height:72svh">
-        <x-media :src="$campsite->image_url" :seed="$campsite->slug" :alt="$campsite->name" :dark="true" data-parallax="10"/>
+        <x-media :src="$campsite->image_url" :seed="$campsite->slug" :alt="$campsite->name" :dark="true"/>
         <div class="wrap">
             <div class="crumbs"><a href="{{ route('campsites') }}">Campsites</a> / <span>{{ $campsite->location }}</span></div>
             <h1 data-split>{{ $campsite->name }}</h1>

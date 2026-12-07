@@ -3,7 +3,7 @@
         $left = $trip->seatsLeft();
     @endphp
     <section class="trip-hero">
-        <x-media :src="$trip->image_url" :seed="$trip->slug" :alt="$trip->title" :dark="true" data-parallax="10"/>
+        <x-media :src="$trip->image_url" :seed="$trip->slug" :alt="$trip->title" :dark="true"/>
         <div class="wrap">
             <div class="crumbs"><a href="{{ route('trips') }}">Trips</a> / <span>{{ $trip->destination?->name ?? 'Uganda' }}</span></div>
             <h1 data-split>{{ $trip->title }}</h1>

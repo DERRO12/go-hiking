@@ -71,7 +71,7 @@ export function initSlidesGL(hero) {
         uScreen: { value: 16 / 9 },
         uProgress: { value: 0 },
         uTime: { value: 0 },
-        uZoomA: { value: 1.02 }, uZoomB: { value: 1.02 },
+        uZoomA: { value: 1 }, uZoomB: { value: 1 },
         uPointer: { value: new THREE.Vector2() },
         uScroll: { value: 0 },
         uReady: { value: 0 },
@@ -104,13 +104,13 @@ export function initSlidesGL(hero) {
                 vec3 c0 = texture2D(t, uv).rgb;
                 float sky = smoothstep(0.6, 0.95, lum(c0)) * smoothstep(0.45, 0.9, uv.y);
                 float depth = clamp((1.0 - uv.y) * 0.9 - sky * 0.7, 0.0, 1.0);
-                vec2 off = uPointer * vec2(0.005, 0.003) * (depth - 0.35);
+                vec2 off = vec2(0.0);
                 return texture2D(t, uv + off).rgb;
             }
 
             void main(){
                 vec2 uv = vUv;
-                uv.y += uScroll * 0.015; // gentle scroll dolly (kept inside the zoom margin)
+                // no zoom, no scroll drift: photos render 1:1 as uploaded
 
                 // mist wipe: noise field decides which pixels have switched to the next photo
                 float n = fbm(uv * 3.0 + vec2(uTime * 0.05, 0.0));
@@ -120,7 +120,7 @@ export function initSlidesGL(hero) {
 
                 // displacement along the wipe front for a liquid feel
                 float front = 1.0 - abs(mixAmt * 2.0 - 1.0);
-                vec2 disp = vec2(n - 0.5, fbm(uv * 4.0 + 7.3) - 0.5) * 0.08 * front;
+                vec2 disp = vec2(n - 0.5, fbm(uv * 4.0 + 7.3) - 0.5) * 0.03 * front;
 
                 vec2 ua = cover(uv + disp * (1.0 - mixAmt), uAspectA, uZoomA);
                 vec2 ub = cover(uv - disp * mixAmt, uAspectB, uZoomB);
@@ -193,7 +193,7 @@ export function initSlidesGL(hero) {
         if (transitionStart >= 0) {
             const p = Math.min(1, (t - transitionStart) / DURATION);
             uniforms.uProgress.value = p * p * (3 - 2 * p);
-            uniforms.uZoomB.value = reduceMotion ? 1.02 : 1.05 - 0.03 * p;
+            uniforms.uZoomB.value = 1;
             if (p >= 1) {
                 current = next;
                 setSlot('A', current);
@@ -204,7 +204,7 @@ export function initSlidesGL(hero) {
             }
         } else if (!reduceMotion) {
             // slow push-in while a slide is on screen
-            uniforms.uZoomA.value = Math.min(1.05, uniforms.uZoomA.value + 0.00004);
+            // no push-in zoom
         }
         renderer.render(scene, camera);
     };

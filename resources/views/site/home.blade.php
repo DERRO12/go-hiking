@@ -46,7 +46,7 @@
         @elseif ($bgMode === 'video' && $bgVideo)
             <video class="hero__media" src="{{ media($bgVideo) }}" @if ($bgImage) poster="{{ media($bgImage) }}" @endif autoplay muted loop playsinline aria-hidden="true"></video>
         @elseif ($bgMode === 'image' && $bgImage)
-            <img class="hero__media" src="{{ media($bgImage) }}" alt="" aria-hidden="true" data-parallax="10">
+            <img class="hero__media" src="{{ media($bgImage) }}" alt="" aria-hidden="true">
         @else
             {{-- 3D depth effect applied to the real photo (or real video when one is set) --}}
             @php
