@@ -356,3 +356,61 @@ document.querySelectorAll('[data-buybar]').forEach((bar) => {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 });
+
+// ---------- Hikes quick-book: pick a trip (or let it auto-cycle) to see its photo and book ----------
+document.querySelectorAll('[data-quickbook]').forEach((root) => {
+    const picks = [...root.querySelectorAll('[data-qb-pick]')];
+    const panels = [...root.querySelectorAll('[data-qb-panel]')];
+    const list = root.querySelector('.hike-list');
+    if (picks.length < 2) return;
+    const DUR = 6000;
+    root.style.setProperty('--qb-dur', DUR + 'ms');
+    let i = 0, timer = null, paused = false, visible = false, left = DUR, started = 0;
+
+    const show = (n) => {
+        i = (n + picks.length) % picks.length;
+        picks.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        panels.forEach((p, k) => {
+            p.classList.toggle('is-active', k === i);
+            k === i ? p.removeAttribute('aria-hidden') : p.setAttribute('aria-hidden', 'true');
+            const img = p.querySelector('img');
+            if (img && Math.abs(k - i) <= 1) img.loading = 'eager';
+        });
+        // keep the active trip visible inside the list without moving the page
+        const a = picks[i].parentElement;
+        if (list && list.scrollHeight > list.clientHeight) {
+            const top = a.offsetTop, bottom = top + a.offsetHeight;
+            if (top < list.scrollTop) list.scrollTop = top - 4;
+            else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + 4;
+        }
+        // restart the progress bar
+        const t = picks[i].querySelector('.qb-timer');
+        if (t) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; }
+    };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const run = (ms = DUR) => {
+        stop();
+        if (paused || !visible || reduceMotion) return;
+        started = Date.now(); left = ms;
+        timer = setTimeout(() => { show(i + 1); run(); }, ms);
+    };
+    const pause = () => { if (paused) return; paused = true; root.classList.add('is-paused'); if (timer) { left = Math.max(400, left - (Date.now() - started)); stop(); } };
+    const resume = () => { if (!paused) return; paused = false; root.classList.remove('is-paused'); run(left); };
+
+    picks.forEach((p, k) => p.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(k);
+        left = DUR; if (!paused) run();
+    }));
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('mouseleave', resume);
+    root.addEventListener('focusin', pause);
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) resume(); });
+    // on touch screens, an interaction pauses the carousel for a while
+    let touchT;
+    root.addEventListener('touchstart', () => { pause(); clearTimeout(touchT); touchT = setTimeout(resume, 12000); }, { passive: true });
+
+    if (!reduceMotion) root.classList.add('is-cycling');
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? run(left) : stop(); }, { threshold: 0.35 }).observe(root);
+    show(0);
+});

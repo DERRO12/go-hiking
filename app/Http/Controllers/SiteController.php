@@ -40,7 +40,7 @@ class SiteController extends Controller
             'slides' => \App\Models\HeroSlide::where('is_active', true)->orderBy('sort')->orderBy('id')->get(),
             'safariDestinations' => Destination::whereHas('trips', fn ($t) => $t->whereIn('type', ['safari', 'gorilla'])->where('is_active', true))->get(),
             'safariTrips' => Trip::active()->upcoming()->whereIn('type', ['safari', 'gorilla'])->take(4)->get(),
-            'hikeTrips' => Trip::active()->upcoming()->whereIn('type', ['hike', 'day_trip', 'expedition', 'camping'])->orderBy('start_date')->take(3)->get(),
+            'hikeTrips' => Trip::active()->upcoming()->whereIn('type', ['hike', 'day_trip', 'expedition', 'camping'])->with(['departures', 'packages'])->orderBy('start_date')->take(6)->get(),
             'stats' => [
                 'trips' => Trip::count(),
                 'products' => Product::count(),

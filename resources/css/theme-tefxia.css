@@ -196,3 +196,64 @@ html, body { overflow-x: clip; }
 .brand-banner a:hover img { filter: brightness(1.05); }
 .brand img { height: auto; max-height: 46px; }
 .footer .brand img { max-height: 52px; }
+
+/* ---------- Hikes quick-book: selected trip photo + book / WhatsApp ---------- */
+.qb-stage { aspect-ratio: 4 / 3.3; background: var(--ink); box-shadow: 0 24px 60px -30px rgba(16, 41, 31, .55); }
+.qb-panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s var(--ease), visibility 0s linear .7s; }
+.qb-panel.is-active { opacity: 1; visibility: visible; transition: opacity .7s var(--ease), visibility 0s; z-index: 1; }
+.qb-panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.qb-panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 23, 17, .55) 0%, rgba(10, 23, 17, 0) 45%); pointer-events: none; }
+.qb-card { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; padding: 18px 18px 14px; border-radius: 14px; color: #fff;
+    background: rgba(16, 41, 31, .74); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .14);
+    transform: translateY(10px); opacity: 0; transition: transform .6s var(--ease) .15s, opacity .6s var(--ease) .15s; }
+.qb-panel.is-active .qb-card { transform: none; opacity: 1; }
+.qb-card__top { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.qb-chip { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; background: rgba(255, 255, 255, .14); }
+.qb-chip--seats { background: var(--ember); }
+.qb-card h4 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.05; margin: 0 0 6px; color: #fff; }
+.qb-meta { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .85); margin: 0 0 12px; }
+.qb-meta svg { width: 15px; height: 15px; }
+.qb-meta span { margin-left: auto; }
+.qb-meta b { font-family: var(--display); font-size: 18px; color: #f2b48a; }
+.qb-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qb-form .btn { padding: 11px 16px; font-size: 13px; white-space: nowrap; }
+.qb-form .btn--ember { flex: 1 1 auto; justify-content: center; }
+.qb-stepper { background: rgba(255, 255, 255, .12); border-radius: 10px; }
+.qb-stepper button, .qb-stepper input { color: #fff; background: transparent; }
+.qb-stepper input { width: 34px; }
+.qb-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; color: rgba(255, 255, 255, .8); }
+.qb-more svg { width: 14px; height: 14px; }
+.qb-more:hover { color: #fff; }
+
+[data-quickbook] .hike-list { position: relative; max-height: 330px; overflow-y: auto; scroll-behavior: smooth; padding: 2px 6px 2px 2px; scrollbar-width: thin; }
+.hike-list a { position: relative; overflow: hidden; }
+.hike-list a:has(.hike-list__thumb) { grid-template-columns: 52px 1fr auto; }
+.hike-list__thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+.hike-list a.is-active { border-color: var(--ember); background: #fff8f2; box-shadow: 0 8px 22px -14px rgba(200, 106, 59, .7); }
+.qb-timer { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--ember); }
+[data-quickbook].is-cycling .hike-list a.is-active .qb-timer { animation: qbTimer var(--qb-dur, 6s) linear forwards; }
+[data-quickbook].is-paused .hike-list a.is-active .qb-timer { animation-play-state: paused; }
+@keyframes qbTimer { to { width: 100%; } }
+
+@media (max-width: 900px) {
+    .qb-stage { aspect-ratio: 4 / 4.6; }
+    [data-quickbook] .hike-list { max-height: 300px; }
+}
+@media (max-width: 420px) {
+    .qb-card { left: 10px; right: 10px; bottom: 10px; padding: 14px 14px 10px; }
+    .qb-form .btn--wa span { display: none; }
+}
+.qb-stage span { position: static; left: auto; bottom: auto; color: inherit; font-family: inherit; font-weight: inherit; text-transform: none; text-shadow: none; }
+.qb-stage .qb-chip { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.qb-stage .qb-meta span { margin-left: auto; }
+.qb-stage .btn span { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 600px) {
+    .qb-form { flex-wrap: nowrap; gap: 6px; }
+    .qb-form .btn { padding: 10px 12px; font-size: 12px; }
+    .qb-stage .qb-form .btn--wa span { display: none; }
+    .qb-form .btn--wa { flex: 0 0 auto; padding: 10px; }
+    .qb-stepper button { width: 28px; }
+    .qb-stepper input { width: 26px; }
+    .qb-card h4 { font-size: 17px; }
+    .qb-more { margin-top: 8px; }
+}

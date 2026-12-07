@@ -340,19 +340,68 @@
         <section class="section section--bone">
             <div class="wrap">
                 <div class="section-head" data-reveal><div><span class="eyebrow">{{ content('home_hikes.eyebrow') }}</span><h2>{!! fancy(content('home_hikes.title')) !!}</h2></div></div>
-                <div class="hike-split" data-reveal>
-                    <a href="{{ route('hikes') }}" class="hike-split__media">
-                        @if (content('home_hikes.image'))<img src="{{ media(content('home_hikes.image')) }}" alt="" loading="lazy">@endif
-                        <span>{{ content('home_hikes.image_label') }}</span>
-                    </a>
+                <div class="hike-split" data-reveal @if ($hikeTrips->count() > 1) data-quickbook @endif>
+                    @if ($hikeTrips->count())
+                        {{-- quick-book viewer: the selected trip's photo with book / WhatsApp actions --}}
+                        <div class="hike-split__media qb-stage">
+                            @foreach ($hikeTrips as $h)
+                                @php
+                                    $dep = $h->nextDeparture();
+                                    $left = $dep ? $dep->seatsLeft() : $h->seatsLeft();
+                                    $needsPkg = $h->activePackages()->count() > 0;
+                                    $date = $h->nextDate()?->format('D j M Y') ?? 'Flexible dates';
+                                @endphp
+                                <div @class(['qb-panel', 'is-active' => $loop->first]) data-qb-panel="{{ $loop->index }}" @unless ($loop->first) aria-hidden="true" @endunless>
+                                    @if ($h->image_url)<img src="{{ $h->image_url }}" @if ($set = media_srcset($h->image)) srcset="{{ $set }}" sizes="(max-width: 900px) 100vw, 60vw" @endif alt="{{ $h->title }}" loading="lazy" decoding="async">@endif
+                                    <div class="qb-card">
+                                        <div class="qb-card__top">
+                                            <span class="qb-chip">{{ ucfirst($h->difficulty) }} · {{ $h->duration_days }} {{ Str::plural('day', $h->duration_days) }}</span>
+                                            @if ($h->isBookable())<span class="qb-chip qb-chip--seats">{{ $left }} {{ Str::plural('seat', $left) }} left</span>@endif
+                                        </div>
+                                        <h4>{{ $h->title }}</h4>
+                                        <p class="qb-meta"><x-icon name="calendar"/> {{ $date }}<span>from <b>{{ ugx($h->fromPrice()) }}</b></span></p>
+                                        @if ($h->isBookable() && ! $needsPkg)
+                                            <form method="POST" action="{{ route('cart.add') }}" class="qb-form">
+                                                @csrf
+                                                <input type="hidden" name="kind" value="trip"><input type="hidden" name="id" value="{{ $h->id }}">
+                                                @if ($dep)<input type="hidden" name="departure" value="{{ $dep->id }}">@endif
+                                                <div class="stepper qb-stepper" data-stepper aria-label="Hikers"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" name="qty" value="1" min="1" max="{{ max(1, min($left, 20)) }}" aria-label="Hikers"><button type="button" data-step="1" aria-label="More">+</button></div>
+                                                <button name="buy_now" value="1" class="btn btn--ember"><span>Book now</span><x-icon name="arrow"/></button>
+                                                <a href="{{ wa_link('Hi Tefxia Outdoors, I would like to book '.$h->title.' on '.$date.'.') }}" class="btn btn--wa" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
+                                            </form>
+                                        @else
+                                            <div class="qb-form">
+                                                @if ($h->isBookable())
+                                                    <a href="{{ route('trip', $h) }}#book" class="btn btn--ember"><span>Choose package &amp; book</span><x-icon name="arrow"/></a>
+                                                @else
+                                                    <a href="{{ route('trip', $h) }}" class="btn btn--ember"><span>See the trip</span><x-icon name="arrow"/></a>
+                                                @endif
+                                                <a href="{{ wa_link('Hi Tefxia Outdoors, I would like to book '.$h->title.' on '.$date.'.') }}" class="btn btn--wa" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
+                                            </div>
+                                        @endif
+                                        <a href="{{ route('trip', $h) }}" class="qb-more">Full itinerary &amp; details <x-icon name="arrow"/></a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <a href="{{ route('hikes') }}" class="hike-split__media">
+                            @if (content('home_hikes.image'))<img src="{{ media(content('home_hikes.image')) }}" alt="" loading="lazy">@endif
+                            <span>{{ content('home_hikes.image_label') }}</span>
+                        </a>
+                    @endif
                     <div>
                         <span class="subbrand"><x-tefxia-mark tone="light" style="width:26px;height:22px"/>Tefxia Adventure</span>
                         <h3>{!! fancy(content('home_hikes.subtitle')) !!}</h3>
                         <p class="muted">{{ content('home_hikes.text') }}</p>
                         @if ($hikeTrips->count())
-                            <ul class="hike-list">
+                            <ul class="hike-list" role="tablist" aria-label="Upcoming hikes">
                                 @foreach ($hikeTrips as $h)
-                                    <li><a href="{{ route('trip', $h) }}"><span><b>{{ $h->title }}</b><small>{{ $h->nextDate()?->format('D j M') ?? 'Flexible' }} · {{ $h->duration_days }} {{ Str::plural('day', $h->duration_days) }} · {{ ucfirst($h->difficulty) }}</small></span><em>{{ ugx($h->fromPrice()) }}</em></a></li>
+                                    <li><a href="{{ route('trip', $h) }}" role="tab" data-qb-pick="{{ $loop->index }}" @class(['is-active' => $loop->first]) aria-selected="{{ $loop->first ? 'true' : 'false' }}">
+                                        @if ($h->image_url)<img class="hike-list__thumb" src="{{ $h->image_url }}" alt="" loading="lazy" decoding="async">@endif
+                                        <span><b>{{ $h->title }}</b><small>{{ $h->nextDate()?->format('D j M') ?? 'Flexible' }} · {{ $h->duration_days }} {{ Str::plural('day', $h->duration_days) }} · {{ ucfirst($h->difficulty) }}</small></span><em>{{ ugx($h->fromPrice()) }}</em>
+                                        <i class="qb-timer" aria-hidden="true"></i>
+                                    </a></li>
                                 @endforeach
                             </ul>
                         @endif
