@@ -41,24 +41,36 @@
     <div class="p-card__body">
         <span class="p-card__brand">{{ $product->brand ?? $product->category?->name }}</span>
         <a href="{{ route('product', $product) }}" class="p-card__name">{{ $product->name }}</a>
-        @if ($mode === 'hire')
-            <div class="p-card__price">{{ ugx($product->rent_price_per_day) }} <span class="muted" style="font-weight:500;font-size:14px">/ day</span></div>
-            <a href="{{ route('product', $product) }}#hire" class="btn btn--ember btn--sm p-card__cart"><span>Pick dates</span></a>
-        @else
-            @php
-                [$minP, $maxP] = $product->priceRange();
-            @endphp
-            <div class="p-card__price">{{ $minP !== $maxP ? 'From ' : '' }}{{ ugx($minP) }} @if ($product->compare_price && $product->compare_price > $product->price)<s>{{ ugx($product->compare_price) }}</s>@endif</div>
-            @if ($product->hasVariants())
+        @php
+            [$minP, $maxP] = $mode === 'hire' ? [$product->rent_price_per_day, $product->rent_price_per_day] : $product->priceRange();
+            $waText = $mode === 'hire'
+                ? 'Hi Tefxia Outdoors, I would like to hire: '.$product->name.' ('.ugx($product->rent_price_per_day).' / day) '.route('product', $product)
+                : ($product->availability === 'out_of_stock'
+                    ? 'Hi Tefxia Outdoors, please tell me when this is back in stock: '.$product->name.' '.route('product', $product)
+                    : 'Hi Tefxia Outdoors, I would like to order: '.$product->name.' ('.ugx($minP).') '.route('product', $product));
+        @endphp
+        <div class="p-card__price">
+            @if ($mode === 'hire'){{ ugx($minP) }} <span class="p-card__unit">/ day</span>@else{{ $minP !== $maxP ? 'From ' : '' }}{{ ugx($minP) }} @if ($product->compare_price && $product->compare_price > $product->price)<s>{{ ugx($product->compare_price) }}</s>@endif @endif
+        </div>
+        <div class="p-card__meta">
+            @if ($mode !== 'hire' && $product->hasVariants())
                 @if ($sw = $product->swatches())<div class="p-card__swatches" aria-label="Colours">@foreach ($sw as $s)<i style="background:{{ $s['hex'] ?? '#999' }}" title="{{ $s['label'] }}"></i>@endforeach</div>@endif
                 @foreach ($product->options as $o)
                     @if (($o['type'] ?? '') !== 'color')<span class="p-card__opts">{{ $o['name'] }}: {{ collect($o['values'])->pluck('label')->first() }}@if (count($o['values']) > 1)–{{ collect($o['values'])->pluck('label')->last() }}@endif</span>@endif
                 @endforeach
             @endif
-            @if ($product->availability === 'preorder')
+            @if ($mode === 'hire')
+                <span class="p-card__note">Daily rate · pick your dates</span>
+            @elseif ($product->availability === 'preorder')
                 <span class="p-card__note">Ships in {{ $product->lead_time_days }} days</span>
+            @elseif ($product->availability === 'in_stock')
+                <span class="p-card__note">Ready to ship</span>
             @endif
-            @if ($product->hasVariants())
+        </div>
+        <div class="p-card__actions">
+            @if ($mode === 'hire')
+                <a href="{{ route('product', $product) }}#hire" class="btn btn--ember btn--sm p-card__cart"><span>Pick dates</span></a>
+            @elseif ($product->hasVariants())
                 <a href="{{ route('product', $product) }}" class="btn btn--ember btn--sm p-card__cart"><span>Choose options</span></a>
             @elseif ($product->availability !== 'out_of_stock')
                 <form method="POST" action="{{ route('cart.add') }}" class="p-card__cart">
@@ -66,7 +78,10 @@
                     <input type="hidden" name="kind" value="gear"><input type="hidden" name="id" value="{{ $product->id }}">
                     <button class="btn btn--ember btn--sm"><span>Add to cart</span></button>
                 </form>
+            @else
+                <a href="{{ route('product', $product) }}" class="btn btn--ghost btn--sm p-card__cart"><span>Sold out</span></a>
             @endif
-        @endif
+            <a href="{{ wa_link($waText) }}" target="_blank" rel="noopener" class="btn btn--wa p-card__wa" aria-label="Order {{ $product->name }} on WhatsApp"><x-icon name="whatsapp"/></a>
+        </div>
     </div>
 </article>
