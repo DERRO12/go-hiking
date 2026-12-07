@@ -17,6 +17,9 @@ for p in /opt/cpanel/ea-php84/root/usr/bin/php /opt/cpanel/ea-php83/root/usr/bin
 done
 echo "Using $($PHP -r 'echo PHP_VERSION;') at $PHP"
 
+# Shared hosting limits processes/threads; stop git from spawning many ("unable to create threaded lstat")
+git config core.preloadIndex false; git config index.threads 1; git config pack.threads 1; git config checkout.workers 1
+
 if [ "${1:-}" != "--no-pull" ]; then
     echo "==> Pulling latest code"
     git pull --ff-only origin main
