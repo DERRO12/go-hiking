@@ -41,3 +41,14 @@ body::after { display: none; } /* no grain film over photos */
 
 /* scroll-in reveals: start visible enough that photos never look washed out */
 [data-reveal] { will-change: transform; }
+
+/* page headers: shade only the left side where the title sits, keep the photo bright */
+.page-hero--image::after {
+    background:
+        linear-gradient(90deg, rgba(10, 23, 17, .66) 0%, rgba(10, 23, 17, .3) 38%, rgba(10, 23, 17, 0) 65%),
+        linear-gradient(0deg, rgba(10, 23, 17, .35) 0%, rgba(10, 23, 17, 0) 40%) !important;
+}
+.page-hero--image .page-hero__bg img { filter: saturate(1.12) brightness(1.06); opacity: 1 !important; }
+@media (max-width: 720px) {
+    .page-hero--image::after { background: linear-gradient(0deg, rgba(10, 23, 17, .7) 0%, rgba(10, 23, 17, .2) 50%, rgba(10, 23, 17, 0) 75%) !important; }
+}
