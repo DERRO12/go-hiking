@@ -425,7 +425,7 @@
 
     {{-- ================= TESTIMONIALS ================= --}}
     @if (content('home_testimonials.show') && $testimonials->count())
-        <section class="section section--bone">
+        <section class="section">
             <div class="wrap">
                 <div class="section-head" data-reveal><div><span class="eyebrow">{{ content('home_testimonials.eyebrow') }}</span><h2>{!! fancy(content('home_testimonials.title')) !!}</h2></div></div>
                 <div class="quotes" data-reveal data-reveal-stagger>

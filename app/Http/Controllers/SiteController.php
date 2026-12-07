@@ -25,7 +25,7 @@ class SiteController extends Controller
     {
         return view('site.home', [
             'trips' => Trip::active()->upcoming()->with('destination')->orderByDesc('is_featured')->orderBy('start_date')->take(6)->get(),
-            'products' => Product::active()->where('is_for_sale', true)->orderByDesc('is_featured')->latest()->take(8)->get(),
+            'products' => Product::active()->where('is_for_sale', true)->orderByDesc('is_featured')->latest()->take(4)->get(),
             'rentals' => Product::active()->where('is_rentable', true)->take(4)->get(),
             'categories' => Category::withCount('products')->orderBy('sort')->get(),
             'destinations' => Destination::withCount('trips')->orderByDesc('is_featured')->take(5)->get(),
@@ -40,7 +40,7 @@ class SiteController extends Controller
             'slides' => \App\Models\HeroSlide::where('is_active', true)->orderBy('sort')->orderBy('id')->get(),
             'safariDestinations' => Destination::whereHas('trips', fn ($t) => $t->whereIn('type', ['safari', 'gorilla'])->where('is_active', true))->get(),
             'safariTrips' => Trip::active()->upcoming()->whereIn('type', ['safari', 'gorilla'])->take(4)->get(),
-            'hikeTrips' => Trip::active()->upcoming()->whereIn('type', ['hike', 'day_trip', 'expedition', 'camping'])->orderBy('start_date')->take(4)->get(),
+            'hikeTrips' => Trip::active()->upcoming()->whereIn('type', ['hike', 'day_trip', 'expedition', 'camping'])->orderBy('start_date')->take(3)->get(),
             'stats' => [
                 'trips' => Trip::count(),
                 'products' => Product::count(),

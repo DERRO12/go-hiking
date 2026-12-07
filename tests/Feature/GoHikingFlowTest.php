@@ -216,6 +216,9 @@ class GoHikingFlowTest extends TestCase
         $ics = $this->get('/calendar.ics')->assertOk();
         $this->assertStringContainsString('BEGIN:VCALENDAR', $ics->getContent());
         $this->assertStringContainsString('SUMMARY:Bwindi Gorilla Trek', $ics->getContent());
+        // long-form home sections are off by default (brief home page) and can be switched on in Page content
+        $this->get('/')->assertDontSee('Expedition vehicles');
+        Setting::put('c.home_peaks.show', '1'); Setting::put('c.home_vehicles.show', '1');
         $this->get('/')->assertSee('Mountains &amp; trails', false)->assertSee('Expedition vehicles');
     }
 
