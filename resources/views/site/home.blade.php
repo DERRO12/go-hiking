@@ -17,7 +17,7 @@
                         @if ($s->video)
                             <video src="{{ $s->video_url }}" @if ($s->image) poster="{{ $s->image_url }}" @endif muted loop playsinline preload="{{ $loop->first ? 'auto' : 'none' }}" @if ($loop->first) autoplay @endif></video>
                         @elseif ($s->image)
-                            <img src="{{ $s->image_url }}" alt="" @unless ($loop->first) loading="lazy" @endunless>
+                            <img src="{{ $s->image_url }}" @if ($set = media_srcset($s->image)) srcset="{{ $set }}" sizes="100vw" @endif alt="" decoding="async" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                         @endif
                     </div>
                     <div @class(['wrap', 'hero__copy', 'hs-copy', 'hs-copy--center' => $s->align === 'center'])>

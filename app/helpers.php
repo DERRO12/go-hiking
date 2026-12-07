@@ -36,6 +36,22 @@ if (! function_exists('media')) {
     }
 }
 
+if (! function_exists('media_srcset')) {
+    /** srcset for a local photo that has a -1280 companion (phones load the lighter file). */
+    function media_srcset(?string $path): ?string
+    {
+        if (! $path || ! str_starts_with($path, '/images/') || ! preg_match('/\.jpe?g$/i', $path)) {
+            return null;
+        }
+        $small = preg_replace('/(\.jpe?g)$/i', '-1280$1', $path);
+        if (! is_file(public_path(ltrim($small, '/')))) {
+            return null;
+        }
+
+        return media($small).' 1280w, '.media($path).' 2560w';
+    }
+}
+
 if (! function_exists('content')) {
     /** Editable page content: content('home_hero.title'). */
     function content(string $path)

@@ -5,7 +5,7 @@
 @endphp
 <section {{ $attributes->merge(['class' => 'page-hero'.($img ? ' page-hero--image' : '')]) }}>
     @if ($img)
-        <div class="page-hero__bg"><img src="{{ media($img) }}" alt=""></div>
+        <div class="page-hero__bg"><img src="{{ media($img) }}" @if ($set = media_srcset($img)) srcset="{{ $set }}" sizes="100vw" @endif alt="" decoding="async" fetchpriority="high"></div>
     @else
         <x-topo :seed="$section"/>
     @endif

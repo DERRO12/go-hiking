@@ -52,3 +52,13 @@ body::after { display: none; } /* no grain film over photos */
 @media (max-width: 720px) {
     .page-hero--image::after { background: linear-gradient(0deg, rgba(10, 23, 17, .7) 0%, rgba(10, 23, 17, .2) 50%, rgba(10, 23, 17, 0) 75%) !important; }
 }
+
+/* slide controls sit on the right so they never overlap the hero buttons */
+@media (min-width: 721px) {
+    .hero--slider .hs-controls { justify-content: flex-end; }
+    .hero--slider .hs-bars { flex: 0 1 220px; order: 1; }
+    .hero--slider .hs-count { order: 2; margin-right: 8px; }
+    .hero--slider .hs-arrow { order: 3; }
+    .hero--slider .hs-arrow[data-prev] { margin-left: 0; }
+    .hero--slider .hs-controls > :not(.hs-bars):not(.hs-count):not(.hs-arrow) { order: 4; }
+}
