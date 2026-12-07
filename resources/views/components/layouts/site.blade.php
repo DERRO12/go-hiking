@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php($siteName = setting('site_name', 'Tefxia Outdoors'))
     <title>{{ isset($title) ? $title.' | '.$siteName : $siteName.' | '.setting('tagline', 'First hike. Right gear. Fair price.') }}</title>
@@ -16,7 +16,7 @@
     @if (setting('favicon'))<link rel="apple-touch-icon" href="{{ media(setting('favicon')) }}">@endif
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=archivo:500,600,700,800,900|inter:400,500,600,700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/css/theme-tefxia.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/theme-tefxia.css', 'resources/css/mobile.css', 'resources/js/app.js'])
     @stack('head')
 </head>
 <body class="{{ setting('announcement') ? 'has-announce' : '' }} {{ setting('effects_3d', '0') === '1' ? 'fx-3d' : 'no-3d' }} {{ $bodyClass ?? '' }}">
@@ -145,6 +145,14 @@
     @if (setting('whatsapp_number') && ! ($hideWa ?? false))
         <a href="{{ wa_link('Hi '.$siteName.', I have a question') }}" class="wa-float" target="_blank" rel="noopener"><x-icon name="whatsapp"/><span>{{ content('footer.wa_float') }}</span></a>
     @endif
+    {{-- mobile bottom tab bar --}}
+    <nav class="tabbar" aria-label="Quick links">
+        <a href="{{ route('home') }}" @class(['is-on' => request()->routeIs('home')])><x-icon name="mountain"/>Home</a>
+        <a href="{{ route('shop') }}" @class(['is-on' => request()->routeIs('shop', 'product', 'rentals')])><x-icon name="backpack"/>Shop</a>
+        <a href="{{ route('trips') }}" @class(['is-on' => request()->routeIs('trips', 'trip', 'safaris', 'hikes', 'calendar', 'campsites', 'campsite')])><x-icon name="compass"/>Trips</a>
+        <a href="{{ wa_link('Hi Tefxia Outdoors!') }}" target="_blank" rel="noopener" class="tab-wa"><x-icon name="whatsapp"/>Chat</a>
+        <a href="{{ route('cart') }}" @class(['is-on' => request()->routeIs('cart', 'checkout')])><x-icon name="bag"/>Bag @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif</a>
+    </nav>
     @stack('scripts')
 </body>
 </html>

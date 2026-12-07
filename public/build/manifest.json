@@ -21,6 +21,15 @@
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/css/mobile.css": {
+    "file": "assets/mobile-BskyFmLU.css",
+    "name": "mobile",
+    "names": [
+      "mobile.css"
+    ],
+    "src": "resources/css/mobile.css",
+    "isEntry": true
+  },
   "resources/css/theme-tefxia.css": {
     "file": "assets/theme-tefxia-wEWQsS81.css",
     "name": "theme-tefxia",
@@ -37,7 +46,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-Cldbe2nu.js",
+    "file": "assets/app-DnKbSfA7.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

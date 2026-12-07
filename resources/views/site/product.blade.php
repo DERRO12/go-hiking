@@ -140,4 +140,5 @@
             <div style="height:100px"></div>
         @endif
     </div>
+    <div class="m-buybar" data-buybar=".pdp__box"><div><small>{{ $product->name }}</small><b>{{ ugx($product->is_for_sale ? $product->priceRange()[0] : $product->rent_price_per_day) }}</b></div><a href="#buy" class="btn btn--ember" data-buybar-go><span>{{ $product->is_for_sale ? 'Add to bag' : 'Hire' }}</span></a></div>
 </x-layouts.site>

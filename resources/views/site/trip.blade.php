@@ -231,4 +231,7 @@
             </div>
         </section>
     @endif
+    @if ($trip->isBookable())
+        <div class="m-buybar" data-buybar="#book"><div><small>{{ $trip->title }}</small><b>{{ $trip->activePackages()->count() ? 'from ' : '' }}{{ ugx($trip->fromPrice()) }}</b></div><a href="#book" class="btn btn--ember"><span>Book now</span></a></div>
+    @endif
 </x-layouts.site>

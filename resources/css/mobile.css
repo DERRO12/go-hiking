@@ -1,0 +1,152 @@
+/* =====================================================================
+   TEFXIA MOBILE: phone-first refinements (loaded last)
+   ===================================================================== */
+
+.tabbar, .m-buybar { display: none; }
+
+@media (max-width: 760px) {
+    :root { --gut: 18px; }
+    html { -webkit-tap-highlight-color: rgba(200, 106, 59, 0.15); }
+    body { font-size: 15.5px; padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+    .input, .select, .textarea, .code-form .input { font-size: 16px; } /* stops iOS zooming into fields */
+
+    /* header */
+    .header__in { height: 64px; gap: 10px; }
+    .brand-mark { width: 38px; height: 33px; }
+    .brand-word b { font-size: 18px; }
+    .brand-word small { font-size: 9px; letter-spacing: .3em; }
+    .header__actions .icon-btn[aria-label="Bag"] { display: none; } /* bag lives in the tab bar */
+    .nav { padding: 96px 24px calc(96px + env(safe-area-inset-bottom)); justify-content: flex-start; overflow-y: auto; }
+    .nav a { padding: 10px 0; border-bottom: 1px solid rgba(245, 242, 234, .08); }
+    .nav a::after { display: none; }
+    .flash-stack { top: 74px; left: 12px; right: 12px; max-width: none; }
+
+    /* hero */
+    .hero { min-height: 620px; height: 92svh; }
+    .scroll-cue { display: none; }
+    .hero__coords { gap: 18px; }
+    .hero__cta { flex-direction: column; align-items: stretch; gap: 10px; }
+    .hero__cta .btn { width: 100%; }
+    .hs-controls { bottom: 70px; }
+    .hero__meta { bottom: 16px; }
+
+    /* sections */
+    .section { padding: 56px 0; }
+    .section--tight { padding: 36px 0; }
+    .section-head { margin-bottom: 26px; gap: 14px; }
+    .section-head h2 { font-size: clamp(28px, 8.4vw, 38px); }
+    .page-hero { padding: 112px 0 44px; }
+    .page-hero h1 { font-size: clamp(32px, 9.5vw, 46px); }
+    .page-hero p { font-size: 16px; }
+    .trip-hero { min-height: 72svh; padding: 110px 0 36px; }
+    .trip-hero h1 { font-size: clamp(34px, 10vw, 50px); }
+    .trip-facts { gap: 0; }
+    .trip-facts div { padding: 14px 18px 0 0; }
+
+    /* tiles under the hero: horizontal swipe row */
+    .pillar-tiles .grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut) 6px; scrollbar-width: none; }
+    .pillar-tiles .grid::-webkit-scrollbar { display: none; }
+    .ptile { flex: 0 0 78%; min-height: 170px; scroll-snap-align: start; }
+
+    /* product grids: two per row like a shop app */
+    .grid--4:has(.p-card), .grid--3:has(.p-card) { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+    .p-card__name { font-size: 14px; }
+    .p-card__price { font-size: 14.5px; }
+    .p-card__brand, .p-card__note, .p-card__opts { font-size: 11px; }
+    .p-card__quick { display: none; }
+    .p-card__cart, .p-card__cart .btn { width: 100%; }
+    .p-card__cart .btn { height: 38px; padding: 0 8px; font-size: 11.5px; }
+
+    /* chips & filters scroll sideways instead of wrapping into tall stacks */
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gut)); padding: 2px var(--gut) 6px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex-shrink: 0; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .toolbar .select { width: 100% !important; }
+    .filters { display: block; }
+    .filters > div { margin-bottom: 18px; }
+    .filter-list { display: flex; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+    .filter-list::-webkit-scrollbar { display: none; }
+    .filter-list a { flex-shrink: 0; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-size: 13.5px; }
+    .filter-list small { margin-left: 6px; }
+
+    /* safari bento & hikes */
+    .safari-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; gap: 10px; }
+    .sb-feature { grid-column: 1 / -1; grid-row: auto; min-height: 300px; order: -1; }
+    .sb-tile--tall { grid-row: span 1; }
+    .sb-tile { padding: 12px; }
+    .sb-tile b { font-size: 14px; }
+    .hike-list a { padding: 12px; }
+
+    /* trip page */
+    .trip-layout { gap: 28px; }
+    .book-card { padding: 20px; scroll-margin-top: 80px; }
+    .info-cards { grid-template-columns: 1fr; }
+    .day { grid-template-columns: 1fr; gap: 6px; }
+    .packages { grid-template-columns: 1fr; }
+
+    /* product page */
+    .pdp { padding-top: 84px; gap: 22px; }
+    .pdp h1 { font-size: 30px; }
+    .pdp__box { padding: 16px; }
+    .wa-row { flex-direction: column; }
+    .opt-btn { min-width: 52px; height: 44px; }
+    .swatch { width: 42px; height: 42px; }
+
+    /* bag & checkout */
+    .cart-layout { padding-top: 88px; gap: 24px; }
+    .cart-line { gap: 12px; }
+    .summary { padding: 20px; }
+    .radio-cards[style] { grid-template-columns: 1fr !important; }
+
+    /* account */
+    .acct { padding-top: 88px; }
+    .kpi b { font-size: 24px; }
+
+    /* footer */
+    .footer { padding-top: 24px; }
+    .footer__top { grid-template-columns: 1fr 1fr; gap: 28px 18px; padding-bottom: 36px; }
+    .footer__top > :first-child { grid-column: 1 / -1; }
+    .footer__giant { margin: 28px 0 12px; }
+    .footer__bottom { flex-direction: column; gap: 6px; }
+    .footer-sky .savanna { height: 70px; }
+
+    /* WhatsApp float moves into the tab bar */
+    .wa-float { display: none; }
+
+    /* ---------- bottom tab bar ---------- */
+    .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: rgba(23, 60, 50, 0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(245, 242, 234, 0.08); box-shadow: 0 -10px 30px -16px rgba(0, 0, 0, 0.5); }
+    .tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px; border-radius: 10px;
+        color: rgba(245, 242, 234, 0.72); font-family: var(--display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .tabbar a svg { width: 22px; height: 22px; }
+    .tabbar a.is-on { color: #fff; }
+    .tabbar a.is-on::before { content: ''; position: absolute; top: 3px; width: 22px; height: 3px; border-radius: 3px; background: var(--ember); }
+    .tabbar a.tab-wa svg { color: #4fd18b; }
+    .tabbar .badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--ember); color: #fff; font-size: 10.5px; display: grid; place-items: center; }
+    .menu-open .tabbar { display: none; }
+
+    /* ---------- sticky buy/book bar (trip & product pages) ---------- */
+    .m-buybar { display: flex; align-items: center; gap: 12px; position: fixed; left: 10px; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 65;
+        padding: 10px 10px 10px 16px; border-radius: 14px; background: var(--paper); box-shadow: 0 14px 40px -12px rgba(16, 41, 31, 0.45); border: 1px solid var(--line);
+        transform: translateY(160%); transition: transform 0.45s var(--ease); }
+    .m-buybar.is-shown { transform: none; }
+    .m-buybar div { flex: 1; min-width: 0; line-height: 1.2; }
+    .m-buybar small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-buybar b { font-family: var(--display); font-weight: 900; font-size: 18px; color: var(--ink); }
+    .m-buybar .btn { height: 44px; flex-shrink: 0; }
+}
+
+@media (max-width: 380px) {
+    .grid--4:has(.p-card), .grid--3:has(.p-card) { gap: 16px 10px; }
+    .tabbar a { font-size: 9.5px; }
+}
+
+/* grid children must be allowed to shrink, or a sideways-scrolling row widens the whole column */
+.listing > *, .grid > *, .trip-layout > *, .cart-layout > *, .two-col > *, .acct-grid > * { min-width: 0; }
+@media (max-width: 900px) { .listing { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+    .pdp__tabs button { height: auto; min-height: 42px; padding: 6px 8px; font-size: 12px; line-height: 1.2; }
+    .empty { padding: 44px 16px; }
+}

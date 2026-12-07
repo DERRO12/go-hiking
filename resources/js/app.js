@@ -342,3 +342,17 @@ document.querySelectorAll('[data-hero-slider]').forEach((el) => {
     // Three.js renders the real photos/videos (mist transitions, depth parallax); load it first so it hears the first slide event
     import('./three/slides').then(({ initSlidesGL }) => { initSlidesGL(el); initHeroSlider(el); }).catch(() => initHeroSlider(el));
 });
+
+// ---------- mobile sticky buy/book bar: shows while the real booking box is off-screen ----------
+document.querySelectorAll('[data-buybar]').forEach((bar) => {
+    const target = document.querySelector(bar.dataset.buybar);
+    if (!target) return;
+    let pastHero = false, targetVisible = false;
+    const update = () => bar.classList.toggle('is-shown', pastHero && !targetVisible);
+    new IntersectionObserver(([e]) => { targetVisible = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(target);
+    window.addEventListener('scroll', () => { pastHero = window.scrollY > window.innerHeight * 0.5; update(); }, { passive: true });
+    bar.querySelector('a')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
