@@ -272,6 +272,13 @@ class Resources
                     'seconds' => ['type' => 'number', 'label' => 'Seconds on screen', 'default' => 7, 'col' => 4],
                     'sort' => ['type' => 'number', 'label' => 'Order', 'default' => 0, 'col' => 4],
                     'is_active' => ['type' => 'checkbox', 'label' => 'Show this slide', 'default' => true],
+                    '_style' => ['type' => 'section', 'label' => 'Text size & colour (leave empty to use the theme default)'],
+                    'title_size' => ['type' => 'number', 'label' => 'Headline size on computer (px)', 'rules' => 'nullable|integer|min:20|max:200', 'help' => 'Default is about 100. Try 70 to 130.', 'col' => 4],
+                    'title_size_mobile' => ['type' => 'number', 'label' => 'Headline size on phone (px)', 'rules' => 'nullable|integer|min:16|max:90', 'help' => 'Default is about 36. Try 28 to 48.', 'col' => 4],
+                    'text_size' => ['type' => 'number', 'label' => 'Paragraph size (px)', 'rules' => 'nullable|integer|min:11|max:40', 'help' => 'Default is about 18.', 'col' => 4],
+                    'title_color' => ['type' => 'color', 'label' => 'Headline colour', 'rules' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/', 'col' => 4],
+                    'accent_color' => ['type' => 'color', 'label' => '[Bracket] words colour', 'rules' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/', 'col' => 4],
+                    'text_color' => ['type' => 'color', 'label' => 'Small heading & paragraph colour', 'rules' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/', 'col' => 4],
                 ],
             ],
             'posts' => [

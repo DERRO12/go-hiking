@@ -69,6 +69,13 @@
                         @case('password')
                             <input id="f_{{ $name }}" type="password" name="{{ $name }}" class="input" autocomplete="new-password">
                             @break
+                        @case('color')
+                            <div class="color-field" data-color-field>
+                                <input type="color" value="{{ $val ?: '#ffffff' }}" aria-label="Pick {{ strtolower($label) }}">
+                                <input id="f_{{ $name }}" type="text" name="{{ $name }}" value="{{ $val }}" class="input" placeholder="Theme default" pattern="#[0-9a-fA-F]{6}" maxlength="7">
+                                <button type="button" class="btn btn--ghost btn--sm" data-color-clear>Default</button>
+                            </div>
+                            @break
                         @case('url')
                             <input id="f_{{ $name }}" type="url" name="{{ $name }}" value="{{ $val }}" class="input" placeholder="{{ $f['placeholder'] ?? 'https://' }}">
                             @break

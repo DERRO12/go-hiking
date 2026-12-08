@@ -62,3 +62,15 @@ body::after { display: none; } /* no grain film over photos */
     .hero--slider .hs-arrow[data-prev] { margin-left: 0; }
     .hero--slider .hs-controls > :not(.hs-bars):not(.hs-count):not(.hs-arrow) { order: 4; }
 }
+
+/* per-slide text size & colour set in admin (Hero slides) */
+.hs-slide[style*="--hs-title:"] .hs-title { font-size: min(var(--hs-title), 9.6vw) !important; }
+.hs-slide[style*="--hs-text:"] .hero__lead { font-size: var(--hs-text) !important; }
+.hs-slide[style*="--hs-title-c"] .hs-title { color: var(--hs-title-c) !important; }
+.hs-slide[style*="--hs-accent-c"] .hs-title .serif { color: var(--hs-accent-c) !important; }
+.hs-slide[style*="--hs-text-c"] .hero__lead, .hs-slide[style*="--hs-text-c"] .eyebrow { color: var(--hs-text-c) !important; }
+.hs-slide[style*="--hs-text-c"] .eyebrow::before { background: var(--hs-text-c) !important; }
+@media (max-width: 720px) {
+    .hs-slide[style*="--hs-title-m"] .hs-title { font-size: var(--hs-title-m) !important; }
+    .hs-slide[style*="--hs-text:"] .hero__lead { font-size: min(var(--hs-text), 17px) !important; }
+}

@@ -141,3 +141,7 @@ tbody tr:hover { background: #fcfbf7; }
 .pkg-row { grid-template-columns: repeat(4, 1fr); padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fcfbf7; align-items: center; }
 .pkg-row .pkg-inc { grid-column: 1 / -1; min-height: 70px; }
 .pkg-row .check { height: auto; }
+
+.color-field { display: flex; gap: 8px; align-items: center; }
+.color-field input[type=color] { width: 46px; height: 42px; padding: 3px; border: 1px solid var(--line, #d9d4c7); border-radius: 8px; background: #fff; cursor: pointer; flex: 0 0 46px; }
+.color-field .input { flex: 1; min-width: 0; font-family: ui-monospace, monospace; }

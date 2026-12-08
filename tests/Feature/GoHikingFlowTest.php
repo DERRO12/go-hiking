@@ -400,4 +400,18 @@ class GoHikingFlowTest extends TestCase
         $this->actingAs($user)->get('/admin')->assertForbidden();
         $this->get('/account')->assertOk();
     }
+
+    public function test_admin_sets_hero_slide_text_size_and_colours(): void
+    {
+        $this->actingAs(User::where('role', 'admin')->first());
+        $slide = \App\Models\HeroSlide::orderBy('sort')->first() ?? \App\Models\HeroSlide::create(['title' => 'Test [slide]', 'sort' => 0, 'is_active' => true, 'seconds' => 7]);
+        $this->get(route('admin.resource.edit', ['hero_slides', $slide->id]))->assertOk()->assertSee('data-color-field', false);
+        $data = ['title' => $slide->title, 'align' => 'left', 'seconds' => 7, 'sort' => 0, 'is_active' => 1, 'title_size' => 88, 'title_size_mobile' => 34, 'text_size' => 19, 'title_color' => '#FFEEAA', 'accent_color' => '#7fd1ff', 'text_color' => ''];
+        $this->put(route('admin.resource.update', ['hero_slides', $slide->id]), $data)->assertRedirect();
+        $this->assertSame(88, (int) $slide->fresh()->title_size);
+        $this->assertNull($slide->fresh()->text_color);
+        $this->put(route('admin.resource.update', ['hero_slides', $slide->id]), ['title_color' => 'red'] + $data)->assertSessionHasErrors('title_color');
+        \App\Models\Setting::put('c.home_hero.bg_mode', 'slider');
+        $this->get('/')->assertOk()->assertSee('--hs-title:88px', false)->assertSee('--hs-accent-c:#7fd1ff', false);
+    }
 }

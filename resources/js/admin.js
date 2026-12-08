@@ -87,3 +87,12 @@ document.querySelectorAll('[data-repeater]').forEach((box) => {
     list.addEventListener('click', (e) => { if (e.target.closest('[data-del]')) { e.preventDefault(); e.target.closest('.rep-row').remove(); renumber(); } });
     renumber();
 });
+
+// colour fields: picker and hex box stay in sync; "Default" clears back to the theme colour
+document.querySelectorAll('[data-color-field]').forEach((w) => {
+    const pick = w.querySelector('input[type=color]');
+    const text = w.querySelector('input[type=text]');
+    pick.addEventListener('input', () => { text.value = pick.value; });
+    text.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(text.value)) pick.value = text.value; });
+    w.querySelector('[data-color-clear]').addEventListener('click', () => { text.value = ''; pick.value = '#ffffff'; });
+});

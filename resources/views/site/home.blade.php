@@ -12,7 +12,17 @@
     <section @class(['hero', 'hero--overlay-'.content('home_hero.overlay'), 'hero--slider' => $useSlider]) data-hero-scene-wrap @if ($useSlider) data-hero-slider aria-roledescription="carousel" @endif>
         @if ($useSlider)
             @foreach ($slides as $s)
-                <div @class(['hs-slide', 'is-active' => $loop->first]) data-seconds="{{ max(3, $s->seconds) }}" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides->count() }}" @unless ($loop->first) aria-hidden="true" @endunless>
+                @php
+                    $hsStyle = collect([
+                        '--hs-title' => $s->title_size ? $s->title_size.'px' : null,
+                        '--hs-title-m' => $s->title_size_mobile ? $s->title_size_mobile.'px' : null,
+                        '--hs-text' => $s->text_size ? $s->text_size.'px' : null,
+                        '--hs-title-c' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $s->title_color) ? $s->title_color : null,
+                        '--hs-accent-c' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $s->accent_color) ? $s->accent_color : null,
+                        '--hs-text-c' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $s->text_color) ? $s->text_color : null,
+                    ])->filter()->map(fn ($v, $k) => $k.':'.$v)->implode(';');
+                @endphp
+                <div @class(['hs-slide', 'is-active' => $loop->first]) @if ($hsStyle) style="{{ $hsStyle }}" @endif data-seconds="{{ max(3, $s->seconds) }}" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides->count() }}" @unless ($loop->first) aria-hidden="true" @endunless>
                     <div class="hs-media">
                         @if ($s->video)
                             <video src="{{ $s->video_url }}" @if ($s->image) poster="{{ $s->image_url }}" @endif muted loop playsinline preload="{{ $loop->first ? 'auto' : 'none' }}" @if ($loop->first) autoplay @endif></video>
