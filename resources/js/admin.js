@@ -96,3 +96,37 @@ document.querySelectorAll('[data-color-field]').forEach((w) => {
     text.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(text.value)) pick.value = text.value; });
     w.querySelector('[data-color-clear]').addEventListener('click', () => { text.value = ''; pick.value = '#ffffff'; });
 });
+
+// Settings → Fonts & colours: presets fill the font boxes; live preview
+(() => {
+    const preview = document.querySelector('[data-font-preview]');
+    const presetsEl = document.getElementById('font-presets');
+    if (!preview) return;
+    const presets = presetsEl ? JSON.parse(presetsEl.textContent) : {};
+    const $ = (k) => document.querySelector(`[name="${k}"]`);
+    const preset = $('font_preset'), head = $('font_heading'), body = $('font_body'), acc = $('font_accent');
+    const update = () => {
+        const h = head.value || 'Archivo', b = body.value || 'Inter', a = acc.value || h;
+        preview.querySelector('.fp-h').style.fontFamily = `'${h}'`;
+        preview.querySelector('.fp-a').style.fontFamily = `'${a}'`;
+        preview.querySelector('.fp-b').style.fontFamily = `'${b}'`;
+        preview.querySelector('.fp-btn').style.fontFamily = `'${h}'`;
+        const w = $('heading_weight').value; preview.querySelector('.fp-h').style.fontWeight = w || 900;
+        preview.querySelector('.fp-h').style.textTransform = $('heading_uppercase').checked ? 'uppercase' : 'none';
+        const col = (k, d) => (/^#[0-9a-fA-F]{6}$/.test($(k).value) ? $(k).value : d);
+        preview.style.background = col('color_primary', '#173C32');
+        preview.querySelector('.fp-a').style.color = col('color_accent', '#C86A3B');
+        preview.querySelector('.fp-btn').style.background = col('color_accent', '#C86A3B');
+        const r = { pill: '999px', rounded: '10px', square: '2px' }[$('button_style').value];
+        preview.querySelector('.fp-btn').style.borderRadius = r || '8px';
+    };
+    preset.addEventListener('change', () => {
+        const p = presets[preset.value];
+        if (p) { head.value = p.h; body.value = p.b; acc.value = p.a || ''; }
+        update();
+    });
+    [head, body, acc].forEach((s) => s.addEventListener('change', () => { preset.value = 'custom'; update(); }));
+    document.querySelectorAll('[data-panel="design"] input, [data-panel="design"] select').forEach((el) => el.addEventListener('input', update));
+    document.querySelectorAll('[data-panel="design"] [data-color-clear]').forEach((el) => el.addEventListener('click', () => setTimeout(update)));
+    update();
+})();

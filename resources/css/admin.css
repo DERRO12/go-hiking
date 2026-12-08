@@ -145,3 +145,10 @@ tbody tr:hover { background: #fcfbf7; }
 .color-field { display: flex; gap: 8px; align-items: center; }
 .color-field input[type=color] { width: 46px; height: 42px; padding: 3px; border: 1px solid var(--line, #d9d4c7); border-radius: 8px; background: #fff; cursor: pointer; flex: 0 0 46px; }
 .color-field .input { flex: 1; min-width: 0; font-family: ui-monospace, monospace; }
+
+.font-preview { grid-column: 1 / -1; border-radius: 14px; padding: 22px 24px; margin: 4px 0 18px; color: #fff; background: #173C32; }
+.font-preview small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
+.font-preview .fp-h { font-size: 34px; line-height: 1.05; text-transform: uppercase; font-weight: 900; }
+.font-preview .fp-a { color: #C86A3B; }
+.font-preview .fp-b { margin: 10px 0 14px; opacity: .85; font-size: 15px; }
+.font-preview .fp-btn { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #C86A3B; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .04em; }

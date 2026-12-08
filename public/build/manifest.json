@@ -4,7 +4,7 @@
     "name": "three.module"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-nepBHxAU.css",
+    "file": "assets/admin-Crlj6p6w.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -49,7 +49,7 @@
     "isEntry": true
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-BPBDsGHq.js",
+    "file": "assets/admin-DffXlKOe.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true

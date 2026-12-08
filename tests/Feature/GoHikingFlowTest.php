@@ -414,4 +414,17 @@ class GoHikingFlowTest extends TestCase
         \App\Models\Setting::put('c.home_hero.bg_mode', 'slider');
         $this->get('/')->assertOk()->assertSee('--hs-title:88px', false)->assertSee('--hs-accent-c:#7fd1ff', false);
     }
+
+    public function test_admin_chooses_fonts_and_colours(): void
+    {
+        $this->actingAs(User::where('role', 'admin')->first());
+        $this->get(route('admin.settings'))->assertOk()->assertSee('Fonts &amp; colours', false)->assertSee('Playfair Display');
+        $this->post(route('admin.settings.save'), ['font_preset' => 'custom', 'font_heading' => 'Montserrat', 'font_body' => 'Open Sans', 'font_accent' => '', 'color_accent' => '#2A7F9E', 'color_primary' => 'not-a-colour', 'button_style' => 'pill', 'heading_weight' => '700'])->assertRedirect();
+        $this->assertNull(setting('color_primary'));
+        $this->get('/')->assertOk()
+            ->assertSee('montserrat:400', false)->assertSee('open-sans:400', false)
+            ->assertSee("--display:'Montserrat'", false)->assertSee('--ember:#2a7f9e', false)->assertSee('border-radius:999px', false);
+        $this->post(route('admin.settings.save'), ['font_preset' => 'luxury', 'font_heading' => 'Montserrat', 'font_body' => 'Open Sans']);
+        $this->get('/')->assertSee("--display:'Playfair Display'", false)->assertSee("--sans:'Lato'", false);
+    }
 }

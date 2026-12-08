@@ -148,6 +148,21 @@ class AdminController extends Controller
             'effects_3d' => ['label' => 'Use 3D animated effects (off = real photos everywhere)', 'type' => 'checkbox'],
             'default_photo' => ['label' => 'Default photo URL used when an item has no photo'],
         ],
+        'Fonts & colours' => [
+            'font_preset' => ['label' => 'Font pairing (pick a ready-made pair, or Custom)', 'type' => 'select', 'options' => 'presets', 'default' => 'custom'],
+            'font_heading' => ['label' => 'Headings font (titles, prices, buttons)', 'type' => 'select', 'options' => 'fonts', 'default' => 'Archivo'],
+            'font_body' => ['label' => 'Body font (paragraphs, menus, forms, checkout)', 'type' => 'select', 'options' => 'fonts', 'default' => 'Inter'],
+            'font_accent' => ['label' => '[Bracket] accent words font', 'type' => 'select', 'options' => 'fonts_accent', 'default' => ''],
+            'heading_weight' => ['label' => 'Headline thickness', 'type' => 'select', 'options' => ['' => 'Theme default', '400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold', '800' => 'Extra bold', '900' => 'Black (heaviest)'], 'default' => ''],
+            'heading_uppercase' => ['label' => 'Show headlines in CAPITAL LETTERS', 'type' => 'checkbox', 'default' => '1'],
+            'font_base_size' => ['label' => 'Body text size in pixels (13 to 22, empty = 16)', 'type' => 'number'],
+            'button_style' => ['label' => 'Button corners', 'type' => 'select', 'options' => ['' => 'Theme default', 'rounded' => 'Rounded', 'pill' => 'Pill (fully round)', 'square' => 'Square'], 'default' => ''],
+            'color_primary' => ['label' => 'Main colour (header, dark sections, primary buttons)', 'type' => 'color', 'placeholder' => '#173C32'],
+            'color_accent' => ['label' => 'Accent colour (Book buttons, prices, [bracket] words)', 'type' => 'color', 'placeholder' => '#C86A3B'],
+            'color_sand' => ['label' => 'Sand colour (soft panels)', 'type' => 'color', 'placeholder' => '#DBC6A2'],
+            'color_background' => ['label' => 'Page background', 'type' => 'color', 'placeholder' => '#F5F2EA'],
+            'color_text' => ['label' => 'Text colour', 'type' => 'color', 'placeholder' => '#242A27'],
+        ],
         'Shop & delivery' => [
             'delivery_fee' => ['label' => 'Kampala delivery fee (UGX)', 'default' => '10000'],
             'free_delivery_over' => ['label' => 'Free delivery on gear orders over (UGX, 0 = never free)', 'default' => '200000'],
@@ -221,6 +236,11 @@ class AdminController extends Controller
                     } elseif ($request->boolean($key.'_remove')) {
                         Setting::put($key, null);
                     }
+                } elseif ($type === 'color') {
+                    $v = trim((string) $request->input($key));
+                    Setting::put($key, preg_match('/^#[0-9a-fA-F]{6}$/', $v) ? $v : null);
+                } elseif ($type === 'select' && is_array($f['options'] ?? null)) {
+                    Setting::put($key, array_key_exists((string) $request->input($key), $f['options']) ? (string) $request->input($key) : ($f['default'] ?? null));
                 } elseif ($request->has($key)) {
                     Setting::put($key, $request->input($key));
                 }
