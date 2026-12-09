@@ -130,3 +130,7 @@ body::after { display: none; } /* no grain film over photos */
 /* header and footer logo: wide lockup reads better a little taller */
 .brand img { width: auto; max-width: 240px; object-fit: contain; }
 @media (max-width: 720px) { .brand img { height: 42px !important; max-width: 170px; } }
+
+/* round Salama Trail badge in the footer */
+.footer .brand img.footer__badge { height: 132px !important; width: 132px; max-width: none; max-height: none; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12), 0 14px 30px -12px rgba(0, 0, 0, 0.6); }
+@media (max-width: 720px) { .footer .brand img.footer__badge { height: 104px !important; width: 104px; } }

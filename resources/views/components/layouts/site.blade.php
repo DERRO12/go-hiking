@@ -10,10 +10,10 @@
     <meta name="description" content="{{ $description ?? 'Outdoor gear, gear hire, guided hikes and campsites in Uganda. Beginner-friendly, fairly priced, delivered to Kampala.' }}">
     <meta property="og:title" content="{{ $title ?? $siteName }}">
     <meta property="og:description" content="{{ $description ?? setting('tagline', 'First hike. Right gear. Fair price.') }}">
-    @isset($ogImage)<meta property="og:image" content="{{ $ogImage }}">@endisset
-    <meta name="theme-color" content="#0e1f17">
+    @if ($ogImage ?? setting('share_image'))<meta property="og:image" content="{{ $ogImage ?? media(setting('share_image')) }}"><meta name="twitter:card" content="summary_large_image">@endif
+    <meta name="theme-color" content="#0a4a27">
     <link rel="icon" href="{{ setting('favicon') ? media(setting('favicon')) : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1f17'/%3E%3Cpath d='M5 24l8-13 4 6 3-4 7 11z' fill='%23e07a2f'/%3E%3C/svg%3E" }}">
-    @if (setting('favicon'))<link rel="apple-touch-icon" href="{{ media(setting('favicon')) }}">@endif
+    @if (setting('app_icon') || setting('favicon'))<link rel="apple-touch-icon" href="{{ media(setting('app_icon') ?: setting('favicon')) }}">@endif
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="{{ \App\Support\Theme::fontUrl() }}" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/css/theme-tefxia.css', 'resources/css/mobile.css', 'resources/css/vivid.css', 'resources/js/app.js'])
@@ -73,7 +73,7 @@
             <div class="footer__top">
                 <div>
                     <a href="{{ route('home') }}" class="brand">
-                        <x-brand context="dark"/>
+                        @if (setting('logo_badge'))<img src="{{ media(setting('logo_badge')) }}" alt="{{ $siteName }}" class="footer__badge" loading="lazy">@else<x-brand context="dark"/>@endif
                     </a>
                     <p class="footer__tag">{{ setting('tagline', 'Gear up. Get out. Explore.') }}</p>
                     <p style="max-width:34ch">{{ content('footer.about') }}</p>
