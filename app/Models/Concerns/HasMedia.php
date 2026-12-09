@@ -18,7 +18,8 @@ trait HasMedia
             return asset(ltrim($path, '/'));
         }
 
-        return asset('storage/'.$path);
+        // Served by the /media route, so uploads work even where the host blocks the public/storage symlink.
+        return asset('media/'.ltrim($path, '/'));
     }
 
     public function getImageUrlAttribute(): ?string

@@ -97,3 +97,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/r/{resource}/{id}', [ResourceController::class, 'update'])->name('resource.update');
     Route::delete('/r/{resource}/{id}', [ResourceController::class, 'destroy'])->name('resource.destroy');
 });
+
+// Uploaded files (admin photos, logos, banners). Streams from storage/app/public so uploads work
+// on hosts where the public/storage symlink is blocked (cPanel returns 403 for it).
+Route::get('/media/{path}', function (string $path) {
+    abort_if(str_contains($path, '..') || str_starts_with($path, '.'), 404);
+    $file = storage_path('app/public/'.$path);
+    abort_unless(is_file($file), 404);
+
+    return response()->file($file, ['Cache-Control' => 'public, max-age=2592000']);
+})->where('path', '.*')->name('media');

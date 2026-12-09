@@ -437,4 +437,16 @@ class GoHikingFlowTest extends TestCase
             ->assertSee("trust-band", false)->assertSee("Adventure tested")
             ->assertSee("--display:\x27Montserrat\x27", false);
     }
+
+    public function test_uploaded_images_are_served_without_the_storage_symlink(): void
+    {
+        $dir = storage_path("app/public/uploads/test-media");
+        @mkdir($dir, 0775, true);
+        file_put_contents("$dir/banner.jpg", "fake-jpeg");
+        $this->assertStringEndsWith("/media/uploads/test-media/banner.jpg", media("uploads/test-media/banner.jpg"));
+        $this->get("/media/uploads/test-media/banner.jpg")->assertOk();
+        $this->get("/media/uploads/test-media/missing.jpg")->assertNotFound();
+        $this->get("/media/../.env")->assertNotFound();
+        @unlink("$dir/banner.jpg"); @rmdir($dir);
+    }
 }
