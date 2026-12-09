@@ -59,7 +59,7 @@ class PageContent
             ]],
             'home_banner' => ['page' => 'Home', 'label' => 'Brand banner', 'fields' => [
                 'show' => ['checkbox', 'Show this section', '1'],
-                'image' => ['image', 'Banner image (wide)', '/images/brand/banner-highlands.jpg'],
+                'image' => ['image', 'Banner image (wide)', '/images/salama/banner-highlands.jpg'],
                 'link' => ['text', 'Link', '/hikes'],
                 'alt' => ['text', 'Description for screen readers', "Salama Trail: beyond paths, into possibilities. Discover Uganda's highlands."],
             ]],

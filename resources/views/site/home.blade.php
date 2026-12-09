@@ -365,7 +365,7 @@
     {{-- ================= BRAND BANNER (mockup artwork) ================= --}}
     @if (content('home_banner.show') && content('home_banner.image'))
         <section class="section--tight brand-banner">
-            <div class="wrap"><a href="{{ url(content('home_banner.link') ?: '/hikes') }}" data-reveal><img src="{{ media(content('home_banner.image')) }}" alt="{{ content('home_banner.alt') }}" loading="lazy"></a></div>
+            <div class="wrap"><a href="{{ url(content('home_banner.link') ?: '/hikes') }}" data-reveal><img src="{{ media(content('home_banner.image')) }}" @if ($ss = media_srcset(content('home_banner.image'))) srcset="{{ $ss }}" sizes="(max-width: 1400px) 100vw, 1400px" @endif alt="{{ content('home_banner.alt') }}" loading="lazy"></a></div>
         </section>
     @endif
 
