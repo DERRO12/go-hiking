@@ -238,6 +238,7 @@ class AdminController extends Controller
                     }
                 } elseif ($type === 'color') {
                     $v = trim((string) $request->input($key));
+                    $v = preg_match('/^[0-9a-fA-F]{6}$/', $v) ? '#'.$v : $v; // typed without the #
                     Setting::put($key, preg_match('/^#[0-9a-fA-F]{6}$/', $v) ? $v : null);
                 } elseif ($type === 'select' && is_array($f['options'] ?? null)) {
                     Setting::put($key, array_key_exists((string) $request->input($key), $f['options']) ? (string) $request->input($key) : ($f['default'] ?? null));

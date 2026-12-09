@@ -3,7 +3,7 @@
     @php
         $ids = ['Brand & contact' => 'brand', 'Fonts & colours' => 'design', 'Shop & delivery' => 'shop', 'Google login' => 'google', 'Announcement' => 'home', 'WhatsApp & social' => 'social', 'SMS (EgoSMS)' => 'sms', 'Payments' => 'payments'];
     @endphp
-    <form method="POST" action="{{ route('admin.settings.save') }}" enctype="multipart/form-data" data-tabs>
+    <form method="POST" action="{{ route('admin.settings.save') }}" enctype="multipart/form-data" data-tabs novalidate>
         @csrf
         <div class="tabs">@foreach ($groups as $g => $fields)<button data-tab="{{ $ids[$g] }}">{{ $g }}</button>@endforeach</div>
         @foreach ($groups as $g => $fields)

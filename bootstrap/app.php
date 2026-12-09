@@ -20,4 +20,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // A file bigger than the server allows empties the whole form: say so instead of a blank error page.
+        $exceptions->render(function (\Illuminate\Http\Exceptions\PostTooLargeException $e, Request $request) {
+            $max = ini_get('post_max_size') ?: 'the server limit';
+
+            return back()->with('error', "That file is too big for the server (limit {$max}). Nothing was saved. Use a smaller image (under 5 MB is plenty for a logo or banner).");
+        });
+        // Expired page (left open too long): send the admin back with a clear message.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, Request $request) {
+            if ($e->getStatusCode() === 419 && ! $request->expectsJson()) {
+                return back()->with('error', 'The page had expired, so nothing was saved. Please make your changes again and save.');
+            }
+        });
     })->create();
