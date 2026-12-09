@@ -55,7 +55,7 @@ class AuthController extends Controller
         session(['my_orders' => $orders]);
         $this->claimGuestOrders($request);
 
-        return redirect()->route('account')->with('success', 'Welcome to Tefxia Outdoors, '.$user->name.'!');
+        return redirect()->route('account')->with('success', 'Welcome to '.\App\Models\Setting::get('site_name', 'Salama Trail').', '.$user->name.'!');
     }
 
     public function logout(Request $request)

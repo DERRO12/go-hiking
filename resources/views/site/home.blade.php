@@ -161,9 +161,16 @@
                     <p>{{ content('home_gear.text') }}</p>
                 </div>
                 @if (content('home_gear.show_categories') && $categories->count())
-                    <div class="cats" data-reveal data-reveal-stagger style="margin-bottom:48px">
+                    <div class="cat-tiles" data-reveal data-reveal-stagger>
                         @foreach ($categories as $c)
-                            <a href="{{ route('shop', ['category' => $c->slug]) }}" class="cat"><x-icon :name="$c->icon ?: 'leaf'"/><div><b>{{ $c->name }}</b><small>{{ $c->products_count }} items</small></div></a>
+                            <a href="{{ route('shop', ['category' => $c->slug]) }}" class="cat-tile">
+                                @if ($c->image)<span class="cat-tile__img"><img src="{{ media($c->image) }}" alt="{{ $c->name }}" loading="lazy" decoding="async"></span>@endif
+                                <span class="cat-tile__body">
+                                    <x-icon :name="$c->icon ?: 'leaf'"/>
+                                    <b>{{ $c->name }}</b>
+                                    @if ($c->description)<small>{{ $c->description }}</small>@else<small>{{ $c->products_count }} items</small>@endif
+                                </span>
+                            </a>
                         @endforeach
                     </div>
                 @endif
@@ -174,6 +181,23 @@
             </div>
         </section>
     @endif
+    {{-- ================= TRUST BAR ================= --}}
+    @if (content('home_trust.show'))
+        <section class="trust-band">
+            <div class="trust-band__bar">
+                <div class="wrap trust-band__items">
+                    @foreach (content('home_trust.items') as $t)
+                        <div class="trust-band__item"><x-icon :name="$t['icon'] ?? 'shield'"/><span>{{ $t['label'] ?? '' }}</span></div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="wrap trust-band__foot">
+                <p class="trust-band__words">{{ content('home_trust.words') }}</p>
+                @if (content('home_trust.button'))<a href="{{ url(content('home_trust.link') ?: '/shop') }}" class="btn btn--ember"><span>{{ content('home_trust.button') }}</span><x-icon name="arrow"/></a>@endif
+            </div>
+        </section>
+    @endif
+
 
     {{-- ================= HOW ORDERING WORKS ================= --}}
     @if (content('home_steps.show'))
@@ -322,7 +346,7 @@
                     @endif
                     <div class="sb-feature">
                         @if (content('home_safaris.feature_image'))<img src="{{ media(content('home_safaris.feature_image')) }}" alt="" loading="lazy">@endif
-                        <span class="subbrand" style="color:var(--sand)"><x-tefxia-mark style="width:26px;height:22px"/>Tefxia Safaris</span>
+                        <span class="subbrand" style="color:var(--sand)"><x-tefxia-mark style="width:26px;height:22px"/>{{ setting('site_name', 'Salama Trail') }} Safaris</span>
                         <h3>{{ content('home_safaris.feature_title') }}</h3>
                         <p>{{ content('home_safaris.feature_text') }}</p>
                         <a href="{{ route('safaris') }}" class="btn btn--ember btn--sm" style="margin-top:8px"><span>{{ content('home_safaris.button') }}</span></a>
@@ -377,7 +401,7 @@
                                                 @if ($dep)<input type="hidden" name="departure" value="{{ $dep->id }}">@endif
                                                 <div class="stepper qb-stepper" data-stepper aria-label="Hikers"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" name="qty" value="1" min="1" max="{{ max(1, min($left, 20)) }}" aria-label="Hikers"><button type="button" data-step="1" aria-label="More">+</button></div>
                                                 <button name="buy_now" value="1" class="btn btn--ember"><span>Book now</span><x-icon name="arrow"/></button>
-                                                <a href="{{ wa_link('Hi Tefxia Outdoors, I would like to book '.$h->title.' on '.$date.'.') }}" class="btn btn--wa" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
+                                                <a href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').', I would like to book '.$h->title.' on '.$date.'.') }}" class="btn btn--wa" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
                                             </form>
                                         @else
                                             <div class="qb-form">
@@ -386,7 +410,7 @@
                                                 @else
                                                     <a href="{{ route('trip', $h) }}" class="btn btn--ember"><span>See the trip</span><x-icon name="arrow"/></a>
                                                 @endif
-                                                <a href="{{ wa_link('Hi Tefxia Outdoors, I would like to book '.$h->title.' on '.$date.'.') }}" class="btn btn--wa" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
+                                                <a href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').', I would like to book '.$h->title.' on '.$date.'.') }}" class="btn btn--wa" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
                                             </div>
                                         @endif
                                         <a href="{{ route('trip', $h) }}" class="qb-more">Full itinerary &amp; details <x-icon name="arrow"/></a>
@@ -401,7 +425,7 @@
                         </a>
                     @endif
                     <div>
-                        <span class="subbrand"><x-tefxia-mark tone="light" style="width:26px;height:22px"/>Tefxia Adventure</span>
+                        <span class="subbrand"><x-tefxia-mark tone="light" style="width:26px;height:22px"/>{{ setting('site_name', 'Salama Trail') }} Adventures</span>
                         <h3>{!! fancy(content('home_hikes.subtitle')) !!}</h3>
                         <p class="muted">{{ content('home_hikes.text') }}</p>
                         @if ($hikeTrips->count())

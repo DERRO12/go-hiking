@@ -58,6 +58,11 @@ $paths = [
     'eye' => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     'sms' => '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
     'external' => '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+    'poles' => '<path d="M8 3l-3 18M16 3l3 18"/><path d="M6.5 3h3M14.5 3h3M5.6 17h-1.5M18.4 17h1.5"/>',
+    'aid' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/>',
+    'plane' => '<path d="M21 15.5l-8-5V4.5a1.5 1.5 0 00-3 0v6l-8 5v2l8-2.5v4l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5v-4l8 2.5z"/>',
+    'gift' => '<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v8h14v-8M12 9v12M12 9c-2 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-3 3-5 3"/>',
+    'cart' => '<path d="M3 4h2.5l2.2 11h10.6L20.5 7H6.4"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
 ];
 @endphp
 <svg {{ $attributes->merge(['class' => 'ic ic-'.$name, 'stroke-width' => '1.7']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$name] ?? $paths['leaf'] !!}</svg>

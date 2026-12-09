@@ -66,14 +66,15 @@ class Resources
                 'singular' => 'category',
                 'group' => 'Shop',
                 'icon' => 'tag',
-                'columns' => ['name' => 'Name', 'slug' => 'Slug', 'sort' => 'Order'],
+                'columns' => ['image' => 'image', 'name' => 'Name', 'slug' => 'Slug', 'sort' => 'Order'],
                 'order' => ['sort', 'asc'],
                 'fields' => [
                     'name' => ['type' => 'text', 'rules' => 'required|max:100', 'col' => 6],
                     'slug' => ['type' => 'text', 'col' => 3],
                     'sort' => ['type' => 'number', 'default' => 0, 'col' => 3],
-                    'icon' => ['type' => 'select', 'options' => ['tent' => 'Tent', 'backpack' => 'Backpack', 'boot' => 'Footwear', 'jacket' => 'Clothing', 'stove' => 'Cooking', 'lamp' => 'Lighting', 'bottle' => 'Hydration', 'compass' => 'Navigation', 'sleep' => 'Sleeping'], 'col' => 6],
-                    'description' => ['type' => 'textarea', 'rows' => 2],
+                    'icon' => ['type' => 'select', 'options' => ['tent' => 'Tent', 'backpack' => 'Backpack', 'boot' => 'Footwear', 'jacket' => 'Clothing', 'stove' => 'Cooking', 'lamp' => 'Lighting', 'bottle' => 'Hydration', 'compass' => 'Navigation', 'sleep' => 'Sleeping', 'poles' => 'Trekking poles', 'aid' => 'First aid', 'plane' => 'Travel', 'gift' => 'Gear packs', 'mountain' => 'Mountain', 'cart' => 'Cart'], 'col' => 6],
+                    'image' => ['type' => 'image', 'label' => 'Tile photo (shown on the home page)', 'col' => 6],
+                    'description' => ['type' => 'textarea', 'rows' => 2, 'label' => 'Short slogan on the tile (e.g. "Carry more. Explore further.")'],
                 ],
             ],
             'trips' => [

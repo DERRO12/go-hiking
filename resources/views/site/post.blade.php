@@ -4,7 +4,7 @@
         <div class="wrap wrap--narrow">
             <div class="crumbs"><a href="{{ route('blog') }}">Journal</a> / <span>{{ $post->category }}</span></div>
             <h1 data-split style="max-width:none">{{ $post->title }}</h1>
-            <p class="meta-line" style="color:var(--sage);margin-top:18px"><span>{{ $post->author ?? setting('site_name', 'Tefxia Outdoors') }}</span><span>{{ $post->published_at?->format('j F Y') }}</span></p>
+            <p class="meta-line" style="color:var(--sage);margin-top:18px"><span>{{ $post->author ?? setting('site_name', 'Salama Trail') }}</span><span>{{ $post->published_at?->format('j F Y') }}</span></p>
             <div class="media" style="aspect-ratio:16/9;border-radius:var(--r-l);margin-top:40px;transform:translateY(60px)">
                 @if ($post->image_url)<img src="{{ $post->image_url }}" alt="{{ $post->title }}">@else<x-scene-art :seed="$post->slug"/>@endif
             </div>

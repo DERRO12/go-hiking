@@ -117,7 +117,7 @@ class SiteController extends Controller
 
         $sms->notifyAdmin("New enquiry {$ref} ({$data['activity_type']}) from {$data['name']} ".($data['phone'] ?? '').(! empty($data['group_size']) ? ", group of {$data['group_size']}" : '').'.');
         if (! empty($data['phone'])) {
-            $sms->send($data['phone'], \App\Models\Setting::get('site_name', 'Tefxia Outdoors').": thanks {$data['name']}, we got your enquiry. Ref {$ref}. We reply within 24 hours.");
+            $sms->send($data['phone'], \App\Models\Setting::get('site_name', 'Salama Trail').": thanks {$data['name']}, we got your enquiry. Ref {$ref}. We reply within 24 hours.");
         }
 
         return back()->with('success', "Thanks! Your reference is {$ref}. We'll get back to you within 24 hours.");

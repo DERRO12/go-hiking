@@ -4,7 +4,7 @@
         <div class="wrap two-col">
             <div class="contact-cards">
                 @if (setting('whatsapp_number'))
-                    <a class="contact-card" href="{{ wa_link('Hi Tefxia Outdoors!') }}" target="_blank" rel="noopener"><span class="ic"><x-icon name="whatsapp"/></span><div><b>WhatsApp</b><small>+{{ setting('whatsapp_number') }}</small></div></a>
+                    <a class="contact-card" href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').'!') }}" target="_blank" rel="noopener"><span class="ic"><x-icon name="whatsapp"/></span><div><b>WhatsApp</b><small>+{{ setting('whatsapp_number') }}</small></div></a>
                 @endif
                 @if (setting('contact_phone'))
                     <a class="contact-card" href="tel:{{ setting('contact_phone') }}"><span class="ic"><x-icon name="phone"/></span><div><b>Call us</b><small>{{ setting('contact_phone') }}</small></div></a>

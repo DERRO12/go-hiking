@@ -4,7 +4,7 @@ namespace App\Support;
 
 /**
  * Fonts and colours chosen by the admin (Settings → Fonts & colours).
- * Everything falls back to the Tefxia defaults when a setting is empty.
+ * Everything falls back to the Salama Trail defaults when a setting is empty.
  */
 class Theme
 {
@@ -12,7 +12,7 @@ class Theme
     public const FONTS = [
         'Archivo' => ['archivo', '400,500,600,700,800,900', 'sans-serif'],
         'Inter' => ['inter', '400,500,600,700,800', 'sans-serif'],
-        'Montserrat' => ['montserrat', '400,500,600,700,800,900', 'sans-serif'],
+        'Montserrat' => ['montserrat', '400,500,600,700,800,900,700i,800i,900i', 'sans-serif'],
         'Cabin' => ['cabin', '400,500,600,700', 'sans-serif'],
         'Open Sans' => ['open-sans', '400,500,600,700,800', 'sans-serif'],
         'Lato' => ['lato', '400,700,900', 'sans-serif'],
@@ -33,7 +33,8 @@ class Theme
 
     /** Ready-made pairings: [headings, body, accent words]. */
     public const PRESETS = [
-        'tefxia' => ['Tefxia original: Archivo + Inter', 'Archivo', 'Inter', ''],
+        'salama' => ['Salama Trail: Montserrat + Open Sans (brand)', 'Montserrat', 'Open Sans', ''],
+        'tefxia' => ['Classic: Archivo + Inter', 'Archivo', 'Inter', ''],
         'adventure' => ['Adventure & outdoor: Montserrat + Open Sans', 'Montserrat', 'Open Sans', ''],
         'adventure_alt' => ['Adventure & outdoor: Cabin + Lato', 'Cabin', 'Lato', ''],
         'luxury' => ['Luxury lodges: Playfair Display + Lato', 'Playfair Display', 'Lato', ''],
@@ -65,13 +66,13 @@ class Theme
         if (isset(self::PRESETS[$preset])) {
             [, $h, $b, $a] = self::PRESETS[$preset];
         } else {
-            $h = setting('font_heading') ?: 'Archivo';
-            $b = setting('font_body') ?: 'Inter';
+            $h = setting('font_heading') ?: 'Montserrat';
+            $b = setting('font_body') ?: 'Open Sans';
             $a = setting('font_accent') ?: '';
         }
         $ok = fn ($f) => isset(self::FONTS[$f]) ? $f : null;
 
-        return [$ok($h) ?? 'Archivo', $ok($b) ?? 'Inter', $ok($a)];
+        return [$ok($h) ?? 'Montserrat', $ok($b) ?? 'Open Sans', $ok($a)];
     }
 
     public static function fontUrl(): string

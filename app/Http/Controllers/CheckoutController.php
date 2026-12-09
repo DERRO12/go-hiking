@@ -51,7 +51,7 @@ class CheckoutController extends Controller
         }
 
         if ($data['payment_method'] === 'manual') {
-            $sms->send($order->customer_phone, Setting::get('site_name', 'Tefxia Outdoors').": order {$order->number} received. Pay UGX ".number_format($order->total).' by Mobile Money to '.Setting::get('momo_mtn_number', Setting::get('contact_phone', '')).' and share the confirmation on WhatsApp.');
+            $sms->send($order->customer_phone, Setting::get('site_name', 'Salama Trail').": order {$order->number} received. Pay UGX ".number_format($order->total).' by Mobile Money to '.Setting::get('momo_mtn_number', Setting::get('contact_phone', '')).' and share the confirmation on WhatsApp.');
             $sms->notifyAdmin("New order {$order->number} (manual payment): UGX ".number_format($order->total)." from {$order->customer_name} {$order->customer_phone}.");
 
             return redirect()->route('orders.show', [$order, 'token' => $order->access_token]);

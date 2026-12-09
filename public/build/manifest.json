@@ -4,7 +4,7 @@
     "name": "three.module"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-Crlj6p6w.css",
+    "file": "assets/admin-RCrYzQQ1.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -13,7 +13,7 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-CiswQJ3X.css",
+    "file": "assets/app-3sK_lkCL.css",
     "name": "app",
     "names": [
       "app.css"
@@ -40,7 +40,7 @@
     "isEntry": true
   },
   "resources/css/vivid.css": {
-    "file": "assets/vivid-D7coUlIj.css",
+    "file": "assets/vivid-CV9ovl2c.css",
     "name": "vivid",
     "names": [
       "vivid.css"

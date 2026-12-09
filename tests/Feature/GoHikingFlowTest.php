@@ -427,4 +427,14 @@ class GoHikingFlowTest extends TestCase
         $this->post(route('admin.settings.save'), ['font_preset' => 'luxury', 'font_heading' => 'Montserrat', 'font_body' => 'Open Sans']);
         $this->get('/')->assertSee("--display:'Playfair Display'", false)->assertSee("--sans:'Lato'", false);
     }
+
+    public function test_home_shows_salama_trail_brand_category_tiles_and_trust_bar(): void
+    {
+        \App\Models\Category::where("slug", "backpacks")->update(["image" => "/images/salama/p-backpack.jpg", "description" => "Carry more. Explore further."]);
+        $this->get("/")->assertOk()
+            ->assertSee("Salama Trail")
+            ->assertSee("cat-tile", false)->assertSee("/images/salama/p-backpack.jpg", false)->assertSee("Carry more. Explore further.")
+            ->assertSee("trust-band", false)->assertSee("Adventure tested")
+            ->assertSee("--display:\x27Montserrat\x27", false);
+    }
 }

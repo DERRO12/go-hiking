@@ -2,21 +2,21 @@
 /* Tefxia Outdoors: forest design system */
 
 :root {
-    /* Tefxia Outdoors palette */
-    --ink: #173C32;      /* forest green: dark surfaces, primary buttons */
-    --night: #10291f;
-    --pine: #1d4a3d;
-    --fern: #2c5d4c;
+    /* Salama Trail palette: forest green + trail orange */
+    --ink: #0a4a27;      /* forest green: dark surfaces, primary buttons */
+    --night: #06301a;
+    --pine: #0f5a30;
+    --fern: #2f7a3f;
     --moss: #6e8f6b;
-    --sage: #cfd8c8;     /* light text on green */
-    --lichen: #ece3cf;   /* light sand */
-    --bone: #F5F2EA;     /* cream white */
-    --paper: #F5F2EA;
-    --sand: #DBC6A2;     /* sand beige */
-    --charcoal: #242A27; /* body text */
-    --ember: #C86A3B;    /* adventure orange */
-    --ember-d: #a9552b;
-    --clay: #a9552b;
+    --sage: #d3e3cf;     /* light text on green */
+    --lichen: #eef3e4;   /* light sand */
+    --bone: #f4f5ee;     /* cream white */
+    --paper: #fbfbf7;
+    --sand: #f6c46a;     /* sand beige */
+    --charcoal: #1b2a20; /* body text */
+    --ember: #f47b0c;    /* adventure orange */
+    --ember-d: #d9650a;
+    --clay: #c85a08;
     --line: rgba(36, 42, 39, 0.12);
     --line-l: rgba(245, 242, 234, 0.16);
     --muted: #5c6660;

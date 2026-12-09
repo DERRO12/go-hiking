@@ -35,7 +35,7 @@
                 <input type="hidden" name="kind" value="gear"><input type="hidden" name="id" value="{{ $product->id }}">
                 <button class="btn btn--light">Add to bag</button>
             </form>
-            <a href="{{ wa_link('Hi Tefxia Outdoors, I would like to order: '.$product->name.' ('.ugx($product->price).') '.route('product', $product)) }}" target="_blank" rel="noopener" class="btn btn--wa" style="flex:0 0 42px;padding:0" aria-label="Order on WhatsApp"><x-icon name="whatsapp"/></a>
+            <a href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').', I would like to order: '.$product->name.' ('.ugx($product->price).') '.route('product', $product)) }}" target="_blank" rel="noopener" class="btn btn--wa" style="flex:0 0 42px;padding:0" aria-label="Order on WhatsApp"><x-icon name="whatsapp"/></a>
         @endif
     </div>
     <div class="p-card__body">
@@ -44,10 +44,10 @@
         @php
             [$minP, $maxP] = $mode === 'hire' ? [$product->rent_price_per_day, $product->rent_price_per_day] : $product->priceRange();
             $waText = $mode === 'hire'
-                ? 'Hi Tefxia Outdoors, I would like to hire: '.$product->name.' ('.ugx($product->rent_price_per_day).' / day) '.route('product', $product)
+                ? 'Hi '.setting('site_name', 'Salama Trail').', I would like to hire: '.$product->name.' ('.ugx($product->rent_price_per_day).' / day) '.route('product', $product)
                 : ($product->availability === 'out_of_stock'
-                    ? 'Hi Tefxia Outdoors, please tell me when this is back in stock: '.$product->name.' '.route('product', $product)
-                    : 'Hi Tefxia Outdoors, I would like to order: '.$product->name.' ('.ugx($minP).') '.route('product', $product));
+                    ? 'Hi '.setting('site_name', 'Salama Trail').', please tell me when this is back in stock: '.$product->name.' '.route('product', $product)
+                    : 'Hi '.setting('site_name', 'Salama Trail').', I would like to order: '.$product->name.' ('.ugx($minP).') '.route('product', $product));
         @endphp
         <div class="p-card__price">
             @if ($mode === 'hire'){{ ugx($minP) }} <span class="p-card__unit">/ day</span>@else{{ $minP !== $maxP ? 'From ' : '' }}{{ ugx($minP) }} @if ($product->compare_price && $product->compare_price > $product->price)<s>{{ ugx($product->compare_price) }}</s>@endif @endif

@@ -120,7 +120,7 @@ class CatalogController extends Controller
     public function ics(Request $request)
     {
         $entries = $this->calendarEntries($request, 12);
-        $site = \App\Models\Setting::get('site_name', 'Tefxia Outdoors');
+        $site = \App\Models\Setting::get('site_name', 'Salama Trail');
         $esc = fn ($s) => str_replace([',', ';', "\n"], ['\,', '\;', '\n'], (string) $s);
         $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//'.$site.'//Trips//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:'.$esc($site.' trips')];
         foreach ($entries as $e) {
@@ -181,13 +181,13 @@ class CatalogController extends Controller
         return collect($entries)->sortBy(fn ($e) => $e['date']->timestamp)->values()->all();
     }
 
-    /** Tefxia Safaris: safari and gorilla trips. */
+    /** Safaris: safari and gorilla trips. */
     public function safaris()
     {
         return $this->collection('safaris', ['safari', 'gorilla'], 'page_safaris');
     }
 
-    /** Tefxia Hikes: day hikes, multi-day hikes and mountain expeditions. */
+    /** Hikes: day hikes, multi-day hikes and mountain expeditions. */
     public function hikes()
     {
         return $this->collection('hikes', ['hike', 'day_trip', 'expedition', 'camping'], 'page_hikes');

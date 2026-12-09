@@ -2,7 +2,7 @@
     <div class="page-title">
         <div><a href="{{ route('admin.orders') }}" class="muted mono">← Orders</a><h1 style="margin-top:6px">{{ $order->number }}</h1><p>{{ $order->created_at->format('l j F Y, H:i') }}</p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a href="https://wa.me/{{ \App\Services\SmsService::normalizePhone($order->customer_phone) }}?text={{ rawurlencode('Hi '.$order->customer_name.', this is '.setting('site_name', 'Tefxia Outdoors').' about your order '.$order->number.'.') }}" target="_blank" class="btn btn--wa"><x-icon name="whatsapp"/>WhatsApp customer</a>
+            <a href="https://wa.me/{{ \App\Services\SmsService::normalizePhone($order->customer_phone) }}?text={{ rawurlencode('Hi '.$order->customer_name.', this is '.setting('site_name', 'Salama Trail').' about your order '.$order->number.'.') }}" target="_blank" class="btn btn--wa"><x-icon name="whatsapp"/>WhatsApp customer</a>
             <a href="{{ route('orders.show', [$order, 'token' => $order->access_token]) }}" target="_blank" class="btn btn--ghost"><x-icon name="eye"/>Customer view</a>
         </div>
     </div>

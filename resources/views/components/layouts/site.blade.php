@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    @php($siteName = setting('site_name', 'Tefxia Outdoors'))
+    @php($siteName = setting('site_name', 'Salama Trail'))
     <title>{{ isset($title) ? $title.' | '.$siteName : $siteName.' | '.setting('tagline', 'First hike. Right gear. Fair price.') }}</title>
     <meta name="description" content="{{ $description ?? 'Outdoor gear, gear hire, guided hikes and campsites in Uganda. Beginner-friendly, fairly priced, delivered to Kampala.' }}">
     <meta property="og:title" content="{{ $title ?? $siteName }}">
@@ -151,7 +151,7 @@
         <a href="{{ route('home') }}" @class(['is-on' => request()->routeIs('home')])><x-icon name="mountain"/>Home</a>
         <a href="{{ route('shop') }}" @class(['is-on' => request()->routeIs('shop', 'product', 'rentals')])><x-icon name="backpack"/>Shop</a>
         <a href="{{ route('trips') }}" @class(['is-on' => request()->routeIs('trips', 'trip', 'safaris', 'hikes', 'calendar', 'campsites', 'campsite')])><x-icon name="compass"/>Trips</a>
-        <a href="{{ wa_link('Hi Tefxia Outdoors!') }}" target="_blank" rel="noopener" class="tab-wa"><x-icon name="whatsapp"/>Chat</a>
+        <a href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').'!') }}" target="_blank" rel="noopener" class="tab-wa"><x-icon name="whatsapp"/>Chat</a>
         <a href="{{ route('cart') }}" @class(['is-on' => request()->routeIs('cart', 'checkout')])><x-icon name="bag"/>Bag @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif</a>
     </nav>
     @stack('scripts')

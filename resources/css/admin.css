@@ -1,6 +1,6 @@
 :root {
-    --ink: #0e1f17; --pine: #173726; --fern: #2f5a3a; --moss: #6b8f5e; --sage: #b7c4a5; --lichen: #dfe5d3;
-    --bone: #f3f0e7; --paper: #faf8f2; --ember: #e07a2f; --clay: #b4552a; --line: rgba(14, 31, 23, .1); --muted: #5d6b61;
+    --ink: #0a4a27; --pine: #0f5a30; --fern: #2f7a3f; --moss: #6b8f5e; --sage: #b7c4a5; --lichen: #dfe5d3;
+    --bone: #f3f0e7; --paper: #faf8f2; --ember: #f47b0c; --clay: #c85a08; --line: rgba(14, 31, 23, .1); --muted: #5d6b61;
     --display: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'Manrope', system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +30,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--bone); font-weight: 700; font-size: 14px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
 .btn:hover { background: var(--pine); }
 .btn--ember { background: var(--ember); color: #fff; }
-.btn--ember:hover { background: #c4621c; }
+.btn--ember:hover { background: #d9650a; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn--ghost:hover { background: var(--bone); }
 .btn--danger { background: transparent; color: var(--clay); border-color: rgba(180, 85, 42, .3); }

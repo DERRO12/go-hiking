@@ -62,7 +62,7 @@ class PaymentGateway
                     'name' => $order->customer_name,
                 ],
                 'customizations' => [
-                    'title' => Setting::get('site_name', 'Tefxia Outdoors'),
+                    'title' => Setting::get('site_name', 'Salama Trail'),
                     'description' => 'Order '.$order->number,
                 ],
                 'meta' => ['order' => $order->number],

@@ -1,7 +1,7 @@
 @props(['context' => 'auto'])
 {{-- context: "dark" (dark background), "light" (light background) or "auto" (header: swaps on scroll) --}}
 @php
-    $name = setting('site_name', 'Tefxia Outdoors');
+    $name = setting('site_name', 'Salama Trail');
     $onDark = setting('logo');                       // logo for dark backgrounds
     $onLight = setting('logo_light_bg') ?: $onDark;  // logo for light backgrounds
     $onDark = $onDark ?: $onLight;

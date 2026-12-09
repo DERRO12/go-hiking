@@ -38,7 +38,7 @@
     <section class="section" id="trips" style="padding-top:40px">
         <div class="wrap">
             <div class="section-head" data-reveal>
-                <div><span class="eyebrow">{{ $key === 'safaris' ? 'Tefxia Safaris' : 'Tefxia Adventure' }}</span><h2>{{ $key === 'safaris' ? 'Upcoming safaris' : 'Upcoming hikes' }}</h2></div>
+                <div><span class="eyebrow">{{ setting('site_name', 'Salama Trail') }} {{ $key === 'safaris' ? 'Safaris' : 'Adventures' }}</span><h2>{{ $key === 'safaris' ? 'Upcoming safaris' : 'Upcoming hikes' }}</h2></div>
                 <a href="{{ route('calendar') }}" class="link-arrow">Full calendar <x-icon name="arrow"/></a>
             </div>
             @if ($trips->count())
@@ -63,7 +63,7 @@
                     <p>{{ $key === 'safaris' ? 'Tell us who is travelling, your budget and what you want to see. We reply with a plan within 24 hours.' : 'Clubs, schools and teams get group rates, a club code and hire gear for anyone missing kit.' }}</p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap">
                         <a href="{{ route('inquire', ['type' => $key === 'safaris' ? 'private_trip' : 'group']) }}" class="btn btn--ember"><span>Send an enquiry</span></a>
-                        <a href="{{ wa_link($key === 'safaris' ? 'Hi Tefxia, I would like to plan a safari.' : 'Hi Tefxia, I would like to book a group hike.') }}" target="_blank" rel="noopener" class="btn btn--wa"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
+                        <a href="{{ wa_link($key === 'safaris' ? 'Hi '.setting('site_name', 'Salama Trail').', I would like to plan a safari.' : 'Hi '.setting('site_name', 'Salama Trail').', I would like to book a group hike.') }}" target="_blank" rel="noopener" class="btn btn--wa"><x-icon name="whatsapp"/><span>WhatsApp</span></a>
                     </div>
                 </div>
             </div>
