@@ -414,3 +414,41 @@ document.querySelectorAll('[data-quickbook]').forEach((root) => {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? run(left) : stop(); }, { threshold: 0.35 }).observe(root);
     show(0);
 });
+
+// ---------------- Header & tab bar icon motion ----------------
+(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const burst = (el) => {
+        const b = document.createElement('span');
+        b.className = 'fx-burst';
+        for (let i = 0; i < 8; i++) {
+            const s = document.createElement('i');
+            s.style.setProperty('--a', `${i * 45 + 22}deg`);
+            b.appendChild(s);
+        }
+        el.appendChild(b);
+        setTimeout(() => b.remove(), 700);
+    };
+    document.querySelectorAll('[data-fx]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+            if (reduce) return;
+            el.classList.remove('fx-go');
+            void el.offsetWidth; // restart the animation
+            el.classList.add('fx-go');
+            setTimeout(() => el.classList.remove('fx-go'), 850);
+            burst(el);
+            // links: let the move play briefly before leaving the page
+            const href = el.getAttribute('href');
+            if (el.tagName === 'A' && href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                e.preventDefault();
+                setTimeout(() => { window.location.href = href; }, 260);
+            }
+        });
+    });
+    // bag count pops when it changes (e.g. after adding to cart)
+    document.querySelectorAll('[data-fx="bag"] .badge').forEach((b) => {
+        const key = 'fx-bag-count', n = b.textContent.trim(), prev = sessionStorage.getItem(key);
+        if (prev !== null && prev !== n && !reduce) b.classList.add('fx-pop');
+        sessionStorage.setItem(key, n);
+    });
+})();

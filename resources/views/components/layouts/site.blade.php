@@ -40,13 +40,13 @@
                 <a href="{{ route('contact') }}" @class(['is-active' => request()->routeIs('contact', 'inquire')])>Contact</a>
             </nav>
             <div class="header__actions">
-                <a href="{{ auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('account')) : route('login') }}" class="icon-btn" aria-label="Account"><x-icon name="user"/></a>
-                <a href="{{ route('cart') }}" class="icon-btn" aria-label="Bag">
+                <a href="{{ auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('account')) : route('login') }}" class="icon-btn" data-fx="user" aria-label="Account"><x-icon name="user"/></a>
+                <a href="{{ route('cart') }}" class="icon-btn" data-fx="bag" aria-label="Bag">
                     <x-icon name="bag"/>
                     @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif
                 </a>
-                <a href="{{ route('trips') }}" class="btn btn--ember btn--sm" data-magnetic>Book now</a>
-                <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false"><x-icon name="menu"/></button>
+                <a href="{{ route('trips') }}" class="btn btn--ember btn--sm btn--shine" data-fx="book" data-magnetic>Book now</a>
+                <button class="icon-btn menu-toggle" data-fx="menu" data-menu-toggle aria-label="Menu" aria-expanded="false"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
             </div>
         </div>
     </header>
@@ -148,11 +148,11 @@
     @endif
     {{-- mobile bottom tab bar --}}
     <nav class="tabbar" aria-label="Quick links">
-        <a href="{{ route('home') }}" @class(['is-on' => request()->routeIs('home')])><x-icon name="mountain"/>Home</a>
-        <a href="{{ route('shop') }}" @class(['is-on' => request()->routeIs('shop', 'product', 'rentals')])><x-icon name="backpack"/>Shop</a>
-        <a href="{{ route('trips') }}" @class(['is-on' => request()->routeIs('trips', 'trip', 'safaris', 'hikes', 'calendar', 'campsites', 'campsite')])><x-icon name="compass"/>Trips</a>
-        <a href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').'!') }}" target="_blank" rel="noopener" class="tab-wa"><x-icon name="whatsapp"/>Chat</a>
-        <a href="{{ route('cart') }}" @class(['is-on' => request()->routeIs('cart', 'checkout')])><x-icon name="bag"/>Bag @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif</a>
+        <a href="{{ route('home') }}" @class(['is-on' => request()->routeIs('home')]) data-fx="home"><x-icon name="mountain"/>Home</a>
+        <a href="{{ route('shop') }}" @class(['is-on' => request()->routeIs('shop', 'product', 'rentals')]) data-fx="pack"><x-icon name="backpack"/>Shop</a>
+        <a href="{{ route('trips') }}" @class(['is-on' => request()->routeIs('trips', 'trip', 'safaris', 'hikes', 'calendar', 'campsites', 'campsite')]) data-fx="compass"><x-icon name="compass"/>Trips</a>
+        <a href="{{ wa_link('Hi '.setting('site_name', 'Salama Trail').'!') }}" target="_blank" rel="noopener" class="tab-wa" data-fx="chat"><x-icon name="whatsapp"/>Chat</a>
+        <a href="{{ route('cart') }}" @class(['is-on' => request()->routeIs('cart', 'checkout')]) data-fx="bag"><x-icon name="bag"/>Bag @if ($cartCount)<span class="badge">{{ $cartCount }}</span>@endif</a>
     </nav>
     @stack('scripts')
 </body>
