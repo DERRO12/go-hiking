@@ -58,6 +58,7 @@ $paths = [
     'eye' => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     'sms' => '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
     'external' => '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+    'binoculars' => '<circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M3 15l2-9h3l1 6M21 15l-2-9h-3l-1 6M10 13h4"/>',
     'poles' => '<path d="M8 3l-3 18M16 3l3 18"/><path d="M6.5 3h3M14.5 3h3M5.6 17h-1.5M18.4 17h1.5"/>',
     'aid' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/>',
     'plane' => '<path d="M21 15.5l-8-5V4.5a1.5 1.5 0 00-3 0v6l-8 5v2l8-2.5v4l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5v-4l8 2.5z"/>',

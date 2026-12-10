@@ -31,13 +31,13 @@
                 <x-brand context="auto"/>
             </a>
             <nav class="nav" aria-label="Main">
-                <a href="{{ route('shop') }}" @class(['is-active' => request()->routeIs('shop', 'product')])>Shop gear</a>
-                <a href="{{ route('trips') }}" @class(['is-active' => request()->routeIs('trips', 'trip', 'calendar')])>Adventures</a>
-                <a href="{{ route('safaris') }}" @class(['is-active' => request()->routeIs('safaris')])>Safaris</a>
-                <a href="{{ route('hikes') }}" @class(['is-active' => request()->routeIs('hikes')])>Hikes</a>
-                <a href="{{ route('rentals') }}" @class(['is-active' => request()->routeIs('rentals')])>Hire</a>
-                <a href="{{ route('about') }}" @class(['is-active' => request()->routeIs('about')])>About</a>
-                <a href="{{ route('contact') }}" @class(['is-active' => request()->routeIs('contact', 'inquire')])>Contact</a>
+                <a href="{{ route('shop') }}" @class(['is-active' => request()->routeIs('shop', 'product')]) data-fx="pack"><x-icon name="backpack"/><span>Shop gear</span></a>
+                <a href="{{ route('trips') }}" @class(['is-active' => request()->routeIs('trips', 'trip', 'calendar')]) data-fx="peak"><x-icon name="mountain"/><span>Adventures</span></a>
+                <a href="{{ route('safaris') }}" @class(['is-active' => request()->routeIs('safaris')]) data-fx="binoc"><x-icon name="binoculars"/><span>Safaris</span></a>
+                <a href="{{ route('hikes') }}" @class(['is-active' => request()->routeIs('hikes')]) data-fx="boot"><x-icon name="boot"/><span>Hikes</span></a>
+                <a href="{{ route('rentals') }}" @class(['is-active' => request()->routeIs('rentals')]) data-fx="tent"><x-icon name="tent"/><span>Hire</span></a>
+                <a href="{{ route('about') }}" @class(['is-active' => request()->routeIs('about')]) data-fx="compass"><x-icon name="compass"/><span>About</span></a>
+                <a href="{{ route('contact') }}" @class(['is-active' => request()->routeIs('contact', 'inquire')]) data-fx="chat"><x-icon name="chat"/><span>Contact</span></a>
             </nav>
             <div class="header__actions">
                 <a href="{{ auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('account')) : route('login') }}" class="icon-btn" data-fx="user" aria-label="Account"><x-icon name="user"/></a>

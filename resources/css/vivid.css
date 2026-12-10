@@ -217,3 +217,30 @@ body::after { display: none; } /* no grain film over photos */
     [data-fx] svg, .burger i, .nav a { transition: none !important; animation: none !important; }
     .fx-burst, .btn--shine::after { display: none; }
 }
+
+/* =====================================================================
+   HEADER MENU ICONS — themed like the artwork's icon row; move on hover, burst on click
+   ===================================================================== */
+.nav a[data-fx] { display: inline-flex; align-items: center; gap: 7px; }
+.nav a[data-fx] svg { width: 18px; height: 18px; flex: none; stroke-width: 1.9; color: var(--ember); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), color .25s; }
+.nav a[data-fx]:hover svg, .nav a[data-fx].is-active svg { color: #ff9a2e; }
+.nav a[data-fx="pack"]:hover svg { animation: fx-hop .7s ease; }
+.nav a[data-fx="peak"]:hover svg { animation: fx-rise .7s ease; }
+.nav a[data-fx="binoc"]:hover svg { animation: fx-scan .9s ease; }
+.nav a[data-fx="boot"]:hover svg { animation: fx-step .7s ease; }
+.nav a[data-fx="tent"]:hover svg { animation: fx-pitch .7s ease; transform-origin: 50% 100%; }
+.nav a[data-fx="compass"]:hover svg { animation: fx-spin .9s cubic-bezier(.3, 1.4, .5, 1); }
+.nav a[data-fx="chat"]:hover svg { animation: fx-ring-phone .6s ease; }
+.nav a[data-fx].fx-go svg { animation: fx-pop .5s cubic-bezier(.34, 1.56, .64, 1) !important; }
+@keyframes fx-scan { 25% { transform: translateX(-3px) rotate(-8deg); } 60% { transform: translateX(3px) rotate(8deg); } }
+@keyframes fx-step { 30% { transform: translate(2px, -4px) rotate(-12deg); } 60% { transform: translate(0, 0) rotate(0); } 80% { transform: translateY(-1px); } }
+@keyframes fx-pitch { 0% { transform: scaleY(1); } 30% { transform: scaleY(.6) scaleX(1.2); } 60% { transform: scaleY(1.15) scaleX(.95); } }
+.nav a[data-fx] .fx-burst::before { left: -16px; top: -16px; width: 32px; height: 32px; }
+/* fit seven links with icons on smaller laptops */
+@media (max-width: 1300px) and (min-width: 1081px) { .nav a[data-fx] { gap: 5px; padding: 8px 8px; } .nav a[data-fx] svg { width: 16px; height: 16px; } }
+@media (max-width: 1180px) and (min-width: 1081px) { .nav a[data-fx] svg { display: none; } }
+/* full-screen phone menu: bigger icons in front of each link */
+@media (max-width: 1080px) { .nav a[data-fx] { gap: 16px; } .nav a[data-fx] svg { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .nav a[data-fx] svg { animation: none !important; } }
+.nav a[data-fx] .fx-burst { left: 21px; } @media (max-width: 1300px) { .nav a[data-fx] .fx-burst { left: 16px; } } @media (max-width: 1080px) { .nav a[data-fx] .fx-burst { left: 15px; } }
+.nav a[data-fx] { white-space: nowrap; }

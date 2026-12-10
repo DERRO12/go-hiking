@@ -17,7 +17,7 @@ return new class extends Migration
             '/images/brand/hero-hikers-sipi.jpg' => '/images/hero/sipi-falls.jpg',
             '/images/brand/merch-trio.jpg' => '/images/salama/p-cap.jpg',
         ];
-        foreach (['c.home_banner.image', 'c.page_about.image'] as $key) {
+        foreach (['c.home_banner.image'] as $key) {
             $v = DB::table('settings')->where('key', $key)->value('value');
             if ($v === null || isset($swap[$v])) {
                 DB::table('settings')->updateOrInsert(['key' => $key], ['value' => $swap[$v] ?? '/images/salama/banner-highlands.jpg', 'updated_at' => now()]);
